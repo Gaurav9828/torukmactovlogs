@@ -54,15 +54,14 @@ export const SOCIAL = {
   playlistId: 'PLZUljPWoIHV_i8v8xSZ3adibPMCJZE8zV',
   playlistUrl: 'https://www.youtube.com/playlist?list=PLZUljPWoIHV_i8v8xSZ3adibPMCJZE8zV',
 
-  // WhatsApp number with country code, digits only, e.g. '919876543210'.
-  // Left empty, the WhatsApp button lets the rider choose the chat to send to.
-  whatsappNumber: '',
+  // Riders send their application here (shown publicly on the site).
+  email: 'torukmactovlogs@gmail.com',
 }
 
 /* ---------- Google Sheet (applications + live slot counts) ----------
    Follow google-sheet/SETUP.md, then paste your Apps Script "Web app URL" here
    (it ends in /exec). While this is empty, applications still produce the
-   Expedition Pass and WhatsApp/Instagram follow-up, and no slot counter is shown. */
+   Expedition Pass and Instagram/email follow-up, and no slot counter is shown. */
 export const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycby0ER9X7jBMTuc_j6Zr75RDIEoP2B9FH3IPnnrDCYxbxYI_ro_vJfi5sZjHng62sJnV6A/exec'
 
 /* ---------- UPI payment QR codes ----------

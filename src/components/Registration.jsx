@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { AlertTriangle, ArrowRight, Check, Loader2, Lock, Users } from 'lucide-react'
 import { submitApplication } from '../sheet'
 import { EXPERIENCE, FEE, HUBS, OWNERSHIP, PAYMENT_STATUS, rupee } from '../data'
-import { PaymentQrs } from './Payment'
+import { QrCard } from './Payment'
 import PassModal from './PassModal'
 import { Topo } from './ui'
 
@@ -19,7 +19,7 @@ const CONFIRMS = [
 ]
 
 const FIELD_NAMES = {
-  name: 'full name', age: 'age', phone: 'WhatsApp number', instagram: 'Instagram handle', hub: 'joining point',
+  name: 'full name', age: 'age', phone: 'phone number', instagram: 'Instagram handle', hub: 'joining point',
   bike: 'bike model', cc: 'engine cc', ownership: 'bike ownership', experience: 'riding experience',
   payment: 'payment status', utr: 'UPI reference',
 }
@@ -37,7 +37,7 @@ function validate(f) {
   if (!f.age) e.age = 'Required'
   else if (age < 18 || age > 75) e.age = 'Riders must be 18+'
   const digits = f.phone.replace(/\D/g, '')
-  if (digits.length < 10 || digits.length > 13) e.phone = 'Enter a valid WhatsApp number'
+  if (digits.length < 10 || digits.length > 13) e.phone = 'Enter a valid phone number'
   if (f.instagram && !/^@?[A-Za-z0-9._]{1,30}$/.test(f.instagram.trim())) e.instagram = 'Letters, numbers, . and _ only'
   if (!f.hub) e.hub = 'Choose a joining point'
   if (f.bike.trim().length < 2) e.bike = 'Enter your bike model'
@@ -181,7 +181,7 @@ export default function Registration({ slots, onSlots }) {
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-steel">
             Two minutes. Four sections. Pay by UPI, get your Expedition Pass instantly, then send it to{' '}
-            <span className="text-snow">@torukmactovlogs</span> on WhatsApp or Instagram. Your seat is locked once the {rupee(FEE.advance)} advance is verified.
+            <span className="text-snow">@torukmactovlogs</span> on Instagram or by email. Your seat is locked once the {rupee(FEE.advance)} advance is verified.
           </p>
 
           <ol className="mt-8 space-y-3">
@@ -219,7 +219,7 @@ export default function Registration({ slots, onSlots }) {
             </div>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div data-invalid={show('phone') && !!errors.phone}>
-                <Label n="2A" error={errors.phone} show={show('phone')}>Phone / WhatsApp</Label>
+                <Label n="2A" error={errors.phone} show={show('phone')}>Phone number</Label>
                 <input className="field" type="tel" inputMode="tel" value={f.phone} onChange={set('phone')} onBlur={blur('phone')} placeholder="+91 98XXX XXXXX" autoComplete="tel" />
               </div>
               <div data-invalid={show('instagram') && !!errors.instagram}>
@@ -273,13 +273,19 @@ export default function Registration({ slots, onSlots }) {
           <fieldset>
             <legend className="mb-2 flex items-center gap-3"><span className="font-mono text-xs text-glacier">03</span><span className="font-display text-xl uppercase tracking-wide text-snow">Payment</span></legend>
             <p className="mb-4 text-sm text-steel">
-              Pay the {rupee(FEE.advance)} advance to lock your slot, or the full {rupee(FEE.total)} launch-offer fee in one go. You can also apply first and pay after.
+              Pay the {rupee(FEE.advance)} advance to lock your slot, or the full {rupee(FEE.total)} launch-offer fee in one go. Pick an option to see its UPI QR. You can also apply first and pay after.
             </p>
-            <PaymentQrs selected={f.payment} />
-            <div className="mt-5" data-invalid={show('payment') && !!errors.payment}>
+            <div data-invalid={show('payment') && !!errors.payment}>
               <Label n="7" error={errors.payment} show={show('payment')}>Payment status</Label>
               <Choice options={PAYMENT_STATUS} value={f.payment} onChange={(v) => { set('payment')(v); blur('payment')() }} cols={3} />
             </div>
+            {f.payment === 'Paid advance' && <div className="mt-5"><QrCard key="advance" kind="advance" note="Haven't paid yet? Scan to pay now." /></div>}
+            {f.payment === 'Paid full' && <div className="mt-5"><QrCard key="full" kind="full" note="Haven't paid yet? Scan to pay now." /></div>}
+            {f.payment === 'Yet to pay' && (
+              <p className="fade-up mt-4 rounded-xl border border-white/10 bg-ink/50 p-3.5 text-sm text-steel">
+                No problem. Your Expedition Pass will show the QR to pay the advance or the full fee whenever you're ready.
+              </p>
+            )}
             {f.payment && f.payment !== 'Yet to pay' && (
               <div className="fade-up mt-4" data-invalid={show('utr') && !!errors.utr}>
                 <Label n="7B" error={errors.utr} show={show('utr')}>UPI reference / UTR no. <span className="text-xs font-normal text-steel">(optional, speeds up confirmation)</span></Label>

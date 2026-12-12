@@ -1,4 +1,4 @@
-import { ArrowUpRight, BadgeCheck, MapPinned, Mountain, Users } from 'lucide-react'
+import { ArrowUpRight, BadgeCheck, Mail, MapPinned, Mountain, Users } from 'lucide-react'
 import { IMAGES, MILESTONE_IMAGES, SOCIAL } from '../config'
 import { InstagramIcon, SectionHeading, SmartImg, Topo, YouTubeIcon } from './ui'
 
@@ -76,6 +76,9 @@ export default function HostTab() {
                 <ArrowUpRight size={18} className="text-steel transition group-hover:text-snow" />
               </a>
             </div>
+            <a href={`mailto:${SOCIAL.email}`} className="mt-3 inline-flex items-center gap-2 text-sm text-steel transition hover:text-glacier">
+              <Mail size={16} /> {SOCIAL.email}
+            </a>
           </div>
         </div>
       </div>

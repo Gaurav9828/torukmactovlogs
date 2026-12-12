@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Mail } from 'lucide-react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import ExpeditionTab from './components/ExpeditionTab'
@@ -117,6 +117,7 @@ export default function App() {
           <div className="flex items-center gap-3">
             <a href={SOCIAL.playlistUrl} target="_blank" rel="noreferrer" className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-steel transition hover:border-[#FF0033] hover:text-[#FF0033]" aria-label="YouTube playlist"><YouTubeIcon size={20} /></a>
             <a href={SOCIAL.instagramUrl} target="_blank" rel="noreferrer" className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-steel transition hover:border-[#dd2a7b] hover:text-[#dd2a7b]" aria-label="Instagram"><InstagramIcon size={20} /></a>
+            <a href={`mailto:${SOCIAL.email}`} className="flex h-11 items-center gap-2 rounded-xl border border-white/10 px-3 text-sm text-steel transition hover:border-glacier hover:text-glacier" aria-label={`Email ${SOCIAL.email}`}><Mail size={18} /><span className="hidden sm:inline">{SOCIAL.email}</span></a>
           </div>
         </div>
         <p className="mx-auto mt-8 max-w-7xl px-4 text-center text-xs leading-relaxed text-steel/70 sm:px-6 sm:text-left">

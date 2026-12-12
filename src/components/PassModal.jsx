@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { Check, Copy, Mountain, X } from 'lucide-react'
 import { SOCIAL } from '../config'
 import { FEE, HUBS, ITINERARY, rupee } from '../data'
-import { InstagramIcon, Topo, WhatsAppIcon } from './ui'
-import { PaymentQrs } from './Payment'
+import { Mail } from 'lucide-react'
+import { InstagramIcon, Topo } from './ui'
+import { QrPicker } from './Payment'
 
 function buildMessage(d) {
   return [
@@ -12,7 +13,7 @@ function buildMessage(d) {
     '',
     `Application ID: ${d.applicationId}`,
     `Name: ${d.name} (${d.age})`,
-    `WhatsApp: ${d.phone}`,
+    `Phone: ${d.phone}`,
     d.instagram ? `Instagram: ${d.instagram}` : null,
     `Joining point: ${d.hub}`,
     `Bike: ${d.bike} · ${d.cc}cc`,
@@ -37,7 +38,7 @@ export default function PassModal({ data, onClose }) {
   const hub = HUBS.find((h) => h.value === data.hub)
   const plan = hub?.option ? ITINERARY[hub.option] : null
   const message = buildMessage(data)
-  const waUrl = `https://wa.me/${SOCIAL.whatsappNumber}?text=${encodeURIComponent(message)}`
+  const mailUrl = `mailto:${SOCIAL.email}?subject=${encodeURIComponent(`Solukhumbu expedition application · ${data.applicationId}`)}&body=${encodeURIComponent(message)}`
 
   useEffect(() => {
     document.body.style.overflow = 'hidden'
@@ -87,10 +88,10 @@ export default function PassModal({ data, onClose }) {
             </div>
             <h3 id="pass-title" className="mt-4 font-display text-3xl font-bold uppercase leading-none text-snow sm:text-4xl">Application received</h3>
             <p className="mt-2 text-sm text-steel">
-              {data.status === 'Waitlist' ? `All slots are confirmed right now, ${data.name.split(' ')[0]}, so you're on the waitlist.` : `Welcome to the shortlist, ${data.name.split(' ')[0]}.`} One step left: send this to {SOCIAL.handle}.
+              {data.status === 'Waitlist' ? `All slots are confirmed right now, ${data.name.split(' ')[0]}, so you're on the waitlist.` : `Welcome to the shortlist, ${data.name.split(' ')[0]}.`} One step left: send this to {SOCIAL.handle} on Instagram or by email.
             </p>
             {data.saveFailed && (
-              <p className="mt-3 rounded-lg border border-ember/40 bg-ember/10 px-3 py-2 text-xs text-ember">We couldn't save your application online. Please send it on WhatsApp below so it isn't lost.</p>
+              <p className="mt-3 rounded-lg border border-ember/40 bg-ember/10 px-3 py-2 text-xs text-ember">We couldn't save your application online. Please send it by Instagram DM or email below so it isn't lost.</p>
             )}
 
             <div className="mt-6 rounded-2xl border border-ember/40 bg-ember/[0.08] p-4">
@@ -141,18 +142,19 @@ export default function PassModal({ data, onClose }) {
         {data.payment === 'Yet to pay' && (
           <div className="border-x border-white/10 bg-coal p-5 sm:mt-3 sm:rounded-3xl sm:border sm:p-6">
             <div className="tag mb-3 text-ember">Pay now to lock your slot</div>
-            <PaymentQrs compact />
+            <QrPicker />
           </div>
         )}
 
         {/* Actions */}
         <div className="space-y-2.5 border-x border-b border-white/10 bg-coal p-5 sm:mt-3 sm:rounded-3xl sm:border sm:p-6">
-          <a href={waUrl} target="_blank" rel="noreferrer" className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#25D366] py-3.5 font-display uppercase tracking-wider text-[#06210f] shadow-lg shadow-[#25D366]/25 transition hover:brightness-110">
-            <WhatsAppIcon size={20} /> Send application on WhatsApp
-          </a>
+
           <button onClick={openInstagram} className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] py-3.5 font-display uppercase tracking-wider text-white transition hover:brightness-110">
             <InstagramIcon size={19} /> DM {SOCIAL.handle} on Instagram
           </button>
+          <a href={mailUrl} className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.06] py-3.5 font-display uppercase tracking-wider text-snow transition hover:border-white/30 hover:bg-white/10">
+            <Mail size={19} /> Email {SOCIAL.email}
+          </a>
           <button onClick={copy} className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 py-3 text-sm text-steel transition hover:border-white/25 hover:text-snow">
             {copied ? <><Check size={16} className="text-emerald-400" /> Details copied. Paste them in the DM.</> : <><Copy size={16} /> Copy application details</>}
           </button>

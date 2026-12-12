@@ -17,7 +17,7 @@ const APPLICATIONS = 'Applications'
 const SETTINGS = 'Settings'
 const STATUSES = ['Pending', 'Confirmed', 'Waitlist', 'Rejected']
 const HEADERS = [
-  'Submitted at', 'Application ID', 'Status', 'Full name', 'Age', 'Phone / WhatsApp', 'Instagram',
+  'Submitted at', 'Application ID', 'Status', 'Full name', 'Age', 'Phone', 'Instagram',
   'Joining point', 'Motorcycle', 'Engine cc', 'Ownership', 'Experience', 'Readiness pledges', 'Notes',
   'Payment (rider says)', 'UPI reference',
 ]

@@ -3,7 +3,7 @@
 One-page, multi-tab rider recruitment site (React + Tailwind CSS + Lucide).
 
 ## Edit content
-- **`src/config.js`**: photos (hero, host, milestones, gallery), WhatsApp number, Instagram/YouTube links, Google Form connection.
+- **`src/config.js`**: photos (hero, host, milestones, gallery), contact email, Instagram/YouTube links, payment QRs, Google Sheet connection.
 - **`src/data.js`**: route waypoints, day-by-day itinerary, fees, gear checklist, form options.
 - Your own photos: drop them in `public/images/` and use `"images/your-file.jpg"` in `src/config.js`.
 
