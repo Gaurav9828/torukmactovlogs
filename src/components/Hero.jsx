@@ -29,7 +29,7 @@ export default function Hero({ onClaim, onRoute, slots }) {
           </span>
           <span className="tag text-[0.62rem] text-ember sm:text-[0.68rem]">
             0.0001% Exclusive Expedition •{' '}
-            {live ? (full ? 'All slots confirmed · Waitlist open' : `Only ${slots.available} of ${slots.total} rider slots left`) : 'Limited Rider Slots'}
+            {live ? (full ? 'All slots confirmed · Waitlist open' : slots.available <= 5 ? `Only ${slots.available} of ${slots.total} rider slots left` : `${slots.available} of ${slots.total} rider slots open`) : 'Limited Rider Slots'}
           </span>
         </div>
 
