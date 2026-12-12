@@ -165,7 +165,7 @@ export default function Registration({ slots, onSlots }) {
   ]
 
   return (
-    <section id="register" className="relative scroll-mt-28 overflow-hidden border-t border-white/[0.06] bg-coal py-20 sm:py-28">
+    <section id="register" className="relative overflow-hidden border-t border-white/[0.06] bg-coal py-20 sm:py-28">
       <Topo seed={6} />
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">

@@ -13,6 +13,9 @@ export const FEE = {
 export const rupee = (n) => '₹' + Number(n).toLocaleString('en-IN')
 export const BUDGET = '₹15,000 – ₹30,000'
 
+/* The site's main address: https://gaurav9828.github.io/torukmactovlogs/#the-journey-towards-mt-everest */
+export const HOME_HASH = 'the-journey-towards-mt-everest'
+
 export const TABS = [
   { id: 'expedition', label: 'The Expedition' },
   { id: 'route', label: 'Route & Map' },

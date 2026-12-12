@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { FEE, TABS, rupee } from '../data'
+import { FEE, HOME_HASH, TABS, rupee } from '../data'
 
 function Logo() {
   return (
-    <a href="#top" className="group flex shrink-0 items-center gap-3" aria-label="Toruk Macto home">
+    <a href={`#${HOME_HASH}`} onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="group flex shrink-0 items-center gap-3" aria-label="Toruk Macto home">
       <span className="relative grid h-10 w-10 place-items-center rounded-xl border border-ember/40 bg-gradient-to-br from-ember/25 to-transparent">
         <svg viewBox="0 0 32 32" className="h-6 w-6 text-ember" aria-hidden="true">
           <path d="M3 25 12 9l5 8 3-5 9 13Z" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />

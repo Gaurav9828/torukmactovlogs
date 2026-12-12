@@ -10,13 +10,17 @@ import GearTab from './components/GearTab'
 import Registration from './components/Registration'
 import { InstagramIcon, Topo, YouTubeIcon } from './components/ui'
 import { SOCIAL } from './config'
-import { FEE, TABS, rupee } from './data'
+import { FEE, HOME_HASH, TABS, rupee } from './data'
 import { useSlots } from './sheet'
 
 const PANELS = { expedition: ExpeditionTab, route: RouteTab, host: HostTab, gallery: GalleryTab, gear: GearTab }
 const fromHash = () => {
   const h = window.location.hash.slice(1)
   return PANELS[h] ? h : null
+}
+/* The address bar always shows the main link; older #route / #gallery / #register links still work. */
+const showHome = () => {
+  if (window.location.hash !== `#${HOME_HASH}`) history.replaceState(null, '', `#${HOME_HASH}`)
 }
 
 export default function App() {
@@ -35,13 +39,13 @@ export default function App() {
 
   const select = useCallback((id) => {
     setTab(id)
-    history.replaceState(null, '', `#${id}`)
+    showHome()
     requestAnimationFrame(scrollToTabs)
   }, [])
 
   const claim = useCallback(() => {
     document.getElementById('register')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    history.replaceState(null, '', '#register')
+    showHome()
   }, [])
 
   // Deep links: #route, #gallery … open that tab; #register jumps to the form.
@@ -49,10 +53,13 @@ export default function App() {
     const initial = window.location.hash.slice(1)
     if (PANELS[initial]) setTimeout(scrollToTabs, 50)
     if (initial === 'register') setTimeout(claim, 50)
+    showHome()
     const onHash = () => {
       const h = fromHash()
       if (h) { setTab(h); scrollToTabs() }
       else if (window.location.hash === '#register') claim()
+      else if (window.location.hash === `#${HOME_HASH}`) window.scrollTo({ top: 0, behavior: 'smooth' })
+      showHome()
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
