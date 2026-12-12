@@ -63,7 +63,7 @@ export const SOCIAL = {
    Follow google-sheet/SETUP.md, then paste your Apps Script "Web app URL" here
    (it ends in /exec). While this is empty, applications still produce the
    Expedition Pass and WhatsApp/Instagram follow-up, and no slot counter is shown. */
-export const SHEET_API_URL = ''
+export const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycby0ER9X7jBMTuc_j6Zr75RDIEoP2B9FH3IPnnrDCYxbxYI_ro_vJfi5sZjHng62sJnV6A/exec'
 
 /* ---------- Photos ----------
    Swap any `src` below for your own image (see the top of this file).        */
