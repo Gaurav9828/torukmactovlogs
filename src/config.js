@@ -65,6 +65,25 @@ export const SOCIAL = {
    Expedition Pass and WhatsApp/Instagram follow-up, and no slot counter is shown. */
 export const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycby0ER9X7jBMTuc_j6Zr75RDIEoP2B9FH3IPnnrDCYxbxYI_ro_vJfi5sZjHng62sJnV6A/exec'
 
+/* ---------- UPI payment QR codes ----------
+   QR images live in public/payments/. Each `upi` link is the same payment the QR
+   holds; on phones it opens GPay / PhonePe / Paytm directly (you can't scan a QR
+   that is on your own screen). If the fee changes, replace both QRs AND links. */
+export const PAYMENT = {
+  advance: {
+    label: 'Advance',
+    amount: 1750,
+    qr: 'payments/qr-advance-1750.png',
+    upi: 'upi://pay?pa=7398660306@ybl&pn=Gaurav%20Srivastava&am=1750.00&cu=INR&tn=Ride%20Advance',
+  },
+  full: {
+    label: 'Full fee',
+    amount: 3499,
+    qr: 'payments/qr-full-3499.png',
+    upi: 'upi://pay?pa=7398660306@ybl&pn=Gaurav%20Srivastava&am=3499.00&cu=INR&tn=Ride%20Advance',
+  },
+}
+
 /* ---------- Photos ----------
    Swap any `src` below for your own image (see the top of this file).        */
 export const IMAGES = {

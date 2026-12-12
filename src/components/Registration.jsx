@@ -2,12 +2,13 @@ import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AlertTriangle, ArrowRight, Check, Loader2, Lock, Users } from 'lucide-react'
 import { submitApplication } from '../sheet'
-import { EXPERIENCE, FEE, HUBS, OWNERSHIP, rupee } from '../data'
+import { EXPERIENCE, FEE, HUBS, OWNERSHIP, PAYMENT_STATUS, rupee } from '../data'
+import { PaymentQrs } from './Payment'
 import PassModal from './PassModal'
 import { Topo } from './ui'
 
 const EMPTY = {
-  name: '', age: '', phone: '', instagram: '', hub: '', bike: '', cc: '', ownership: '', experience: '',
+  name: '', age: '', phone: '', instagram: '', hub: '', bike: '', cc: '', ownership: '', experience: '', payment: '', utr: '',
   docs: false, gear: false, budget: false,
 }
 
@@ -20,6 +21,7 @@ const CONFIRMS = [
 const FIELD_NAMES = {
   name: 'full name', age: 'age', phone: 'WhatsApp number', instagram: 'Instagram handle', hub: 'joining point',
   bike: 'bike model', cc: 'engine cc', ownership: 'bike ownership', experience: 'riding experience',
+  payment: 'payment status', utr: 'UPI reference',
 }
 
 function makeId() {
@@ -44,6 +46,8 @@ function validate(f) {
   else if (cc < 125) e.cc = 'Below 125cc'
   if (!f.ownership) e.ownership = 'Required'
   if (!f.experience) e.experience = 'Required'
+  if (!f.payment) e.payment = 'Required'
+  if (f.utr && !/^[A-Za-z0-9]{6,30}$/.test(f.utr.trim())) e.utr = 'Letters and numbers only'
   return e
 }
 
@@ -61,7 +65,7 @@ function Label({ n, children, error, show }) {
 
 function Choice({ options, value, onChange, cols = 2 }) {
   return (
-    <div className={`grid gap-2 ${cols === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2'}`}>
+    <div className={`grid gap-2 ${cols === 3 ? 'grid-cols-1 sm:grid-cols-3' : cols === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2'}`}>
       {options.map((o) => {
         const v = typeof o === 'string' ? o : o.value
         const label = typeof o === 'string' ? o : o.label
@@ -143,6 +147,7 @@ export default function Registration({ slots, onSlots }) {
       ...f,
       applicationId: makeId(),
       instagram: f.instagram ? '@' + f.instagram.trim().replace(/^@/, '') : '',
+      utr: f.payment === 'Yet to pay' ? '' : f.utr.trim(),
       submittedAt: new Date().toISOString(),
     }
     const result = await submitApplication(data)
@@ -161,6 +166,7 @@ export default function Registration({ slots, onSlots }) {
   const progress = [
     !errors.name && !errors.age && !errors.phone && !errors.instagram,
     !errors.hub && !errors.bike && !errors.cc && !errors.ownership && !errors.experience,
+    !errors.payment && !errors.utr,
     confirmsOk,
   ]
 
@@ -174,12 +180,12 @@ export default function Registration({ slots, onSlots }) {
             Claim your <span className="text-ember">slot</span>
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-steel">
-            Two minutes. Three sections. Get your Expedition Pass instantly, then send it to {` `}
-            <span className="text-snow">@torukmactovlogs</span> on WhatsApp or Instagram to lock your seat with the {rupee(FEE.advance)} advance.
+            Two minutes. Four sections. Pay by UPI, get your Expedition Pass instantly, then send it to{' '}
+            <span className="text-snow">@torukmactovlogs</span> on WhatsApp or Instagram. Your seat is locked once the {rupee(FEE.advance)} advance is verified.
           </p>
 
           <ol className="mt-8 space-y-3">
-            {['Rider details', 'Machine & experience', 'Readiness pledge'].map((s, i) => (
+            {['Rider details', 'Machine & experience', 'Payment', 'Readiness pledge'].map((s, i) => (
               <li key={s} className="flex items-center gap-3">
                 <span className={`grid h-8 w-8 place-items-center rounded-full border font-mono text-xs transition ${progress[i] ? 'border-emerald-400 bg-emerald-400 text-ink' : 'border-white/15 text-steel'}`}>
                   {progress[i] ? <Check size={15} strokeWidth={3} /> : `0${i + 1}`}
@@ -193,7 +199,7 @@ export default function Registration({ slots, onSlots }) {
 
           <div className="glass mt-8 flex items-center gap-3 rounded-xl p-4">
             <Lock size={18} className="shrink-0 text-glacier" />
-            <p className="text-sm text-steel">No payment on this page. Your details go only to the expedition team.</p>
+            <p className="text-sm text-steel">Payments go straight to Toruk Macto's UPI. Slots are confirmed once the payment is verified. Your details go only to the expedition team.</p>
           </div>
         </div>
 
@@ -263,9 +269,30 @@ export default function Registration({ slots, onSlots }) {
 
           <div className="my-8 h-px bg-white/[0.06]" />
 
-          {/* 03 Readiness */}
+          {/* 03 Payment */}
+          <fieldset>
+            <legend className="mb-2 flex items-center gap-3"><span className="font-mono text-xs text-glacier">03</span><span className="font-display text-xl uppercase tracking-wide text-snow">Payment</span></legend>
+            <p className="mb-4 text-sm text-steel">
+              Pay the {rupee(FEE.advance)} advance to lock your slot, or the full {rupee(FEE.total)} launch-offer fee in one go. You can also apply first and pay after.
+            </p>
+            <PaymentQrs selected={f.payment} />
+            <div className="mt-5" data-invalid={show('payment') && !!errors.payment}>
+              <Label n="7" error={errors.payment} show={show('payment')}>Payment status</Label>
+              <Choice options={PAYMENT_STATUS} value={f.payment} onChange={(v) => { set('payment')(v); blur('payment')() }} cols={3} />
+            </div>
+            {f.payment && f.payment !== 'Yet to pay' && (
+              <div className="fade-up mt-4" data-invalid={show('utr') && !!errors.utr}>
+                <Label n="7B" error={errors.utr} show={show('utr')}>UPI reference / UTR no. <span className="text-xs font-normal text-steel">(optional, speeds up confirmation)</span></Label>
+                <input className="field font-mono" value={f.utr} onChange={set('utr')} onBlur={blur('utr')} placeholder="12-digit number from your UPI app" inputMode="text" autoCapitalize="characters" />
+              </div>
+            )}
+          </fieldset>
+
+          <div className="my-8 h-px bg-white/[0.06]" />
+
+          {/* 04 Readiness */}
           <fieldset data-invalid={tried && !confirmsOk}>
-            <legend className="mb-5 flex items-center gap-3"><span className="font-mono text-xs text-glacier">03</span><span className="font-display text-xl uppercase tracking-wide text-snow">Readiness pledge</span></legend>
+            <legend className="mb-5 flex items-center gap-3"><span className="font-mono text-xs text-glacier">04</span><span className="font-display text-xl uppercase tracking-wide text-snow">Readiness pledge</span></legend>
             <div className="space-y-2.5">
               {CONFIRMS.map(({ key, text }) => {
                 const on = f[key]

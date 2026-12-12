@@ -119,5 +119,11 @@ export const HUBS = [
   { value: 'Other', label: 'Other (tell us in the DM)', option: null },
 ]
 
+export const PAYMENT_STATUS = [
+  { value: 'Paid advance', label: 'Paid advance · ₹1,750' },
+  { value: 'Paid full', label: 'Paid full · ₹3,499' },
+  { value: 'Yet to pay', label: 'Yet to pay' },
+]
+
 export const EXPERIENCE = ['Beginner', '1-3 Years', '3-5 Years', '5+ Years / Mountain Experience']
 export const OWNERSHIP = ['Registered in my name', "Registered in family member's name"]

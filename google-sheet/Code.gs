@@ -6,7 +6,8 @@
  *
  * What it does
  *  - Website form submits  → a new row in the "Applications" tab (Status = Pending).
- *  - You change Status to "Confirmed" once a rider pays the advance.
+ *  - Riders say whether they paid (advance / full / yet to pay) + optional UPI reference.
+ *    Check it against your UPI app, then change Status to "Confirmed".
  *  - Website asks for slots → gets ONLY the counts (total / confirmed / available),
  *    never anyone's name or phone number.
  *  - Total number of slots lives in the "Settings" tab, cell B1.
@@ -18,6 +19,7 @@ const STATUSES = ['Pending', 'Confirmed', 'Waitlist', 'Rejected']
 const HEADERS = [
   'Submitted at', 'Application ID', 'Status', 'Full name', 'Age', 'Phone / WhatsApp', 'Instagram',
   'Joining point', 'Motorcycle', 'Engine cc', 'Ownership', 'Experience', 'Readiness pledges', 'Notes',
+  'Payment (rider says)', 'UPI reference',
 ]
 const COL = { status: 3, id: 2 }
 
@@ -66,6 +68,7 @@ function doPost(e) {
     if (!(d.docs && d.gear && d.budget)) return json({ ok: false, error: 'pledges' })
 
     const apps = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(APPLICATIONS)
+    ensureHeaders(apps)
     const last = apps.getLastRow()
     if (last > 1) {
       const ids = apps.getRange(2, COL.id, last - 1, 1).getValues().flat()
@@ -89,12 +92,22 @@ function doPost(e) {
       safe(d.experience),
       'RC/DL/ID ✓  Gear ✓  Budget ✓',
       '',
+      safe(d.payment || 'Not given'),
+      safe(d.utr),
     ])
     return json({ ok: true, status, ...slots })
   } catch (err) {
     return json({ ok: false, error: 'server_error' })
   } finally {
     lock.releaseLock()
+  }
+}
+
+/** Adds any missing header cells (e.g. the payment columns) without touching data rows. */
+function ensureHeaders(sheet) {
+  const current = sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0]
+  if (current.some((v, i) => v !== HEADERS[i])) {
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#FF5A1F').setFontColor('#ffffff')
   }
 }
 

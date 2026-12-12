@@ -3,6 +3,7 @@ import { Check, Copy, Mountain, X } from 'lucide-react'
 import { SOCIAL } from '../config'
 import { FEE, HUBS, ITINERARY, rupee } from '../data'
 import { InstagramIcon, Topo, WhatsAppIcon } from './ui'
+import { PaymentQrs } from './Payment'
 
 function buildMessage(d) {
   return [
@@ -17,12 +18,15 @@ function buildMessage(d) {
     `Bike: ${d.bike} · ${d.cc}cc`,
     `Ownership: ${d.ownership}`,
     `Experience: ${d.experience}`,
+    `Payment: ${d.payment}${d.utr ? ` (UPI ref ${d.utr})` : ''}`,
     '',
     '✅ RC, DL & Nepal border ID ready',
     '✅ Full riding gear + puncture/toolkit',
     `✅ Budget ₹15,000–₹30,000 & joining fee ${rupee(FEE.total)}${FEE.original ? ' (launch offer)' : ''} understood`,
     '',
-    `Please share the details to pay the ${rupee(FEE.advance)} advance and lock my slot.`,
+    d.payment === 'Yet to pay'
+      ? `I'll pay the ${rupee(FEE.advance)} advance by UPI shortly to lock my slot.`
+      : 'Sending my payment screenshot next. Please verify and confirm my slot.',
   ]
     .filter((l) => l !== null)
     .join('\n')
@@ -121,15 +125,25 @@ export default function PassModal({ data, onClose }) {
               <dd className="mt-1 text-snow">{data.experience}</dd>
             </div>
             <div>
-              <dt className="tag text-[0.58rem] text-steel">Advance to lock slot</dt>
-              <dd className="mt-1 font-mono text-lg font-semibold text-ember">₹{FEE.advance.toLocaleString('en-IN')}</dd>
+              <dt className="tag text-[0.58rem] text-steel">Payment</dt>
+              <dd className={`mt-1 font-display text-base uppercase tracking-wide ${data.payment === 'Yet to pay' ? 'text-amber-300' : 'text-emerald-400'}`}>{data.payment}</dd>
+              {data.utr && <dd className="font-mono text-[0.65rem] text-steel">Ref {data.utr}</dd>}
             </div>
             <div>
-              <dt className="tag text-[0.58rem] text-steel">Due on ride day</dt>
-              <dd className="mt-1 font-mono text-lg font-semibold text-snow">₹{FEE.onStart.toLocaleString('en-IN')}</dd>
+              <dt className="tag text-[0.58rem] text-steel">{data.payment === 'Paid full' ? 'Due on ride day' : data.payment === 'Paid advance' ? 'Balance on ride day' : 'Advance to lock slot'}</dt>
+              <dd className={`mt-1 font-mono text-lg font-semibold ${data.payment === 'Yet to pay' ? 'text-ember' : 'text-snow'}`}>
+                {data.payment === 'Paid full' ? '₹0' : data.payment === 'Paid advance' ? rupee(FEE.onStart) : rupee(FEE.advance)}
+              </dd>
             </div>
           </dl>
         </div>
+
+        {data.payment === 'Yet to pay' && (
+          <div className="border-x border-white/10 bg-coal p-5 sm:mt-3 sm:rounded-3xl sm:border sm:p-6">
+            <div className="tag mb-3 text-ember">Pay now to lock your slot</div>
+            <PaymentQrs compact />
+          </div>
+        )}
 
         {/* Actions */}
         <div className="space-y-2.5 border-x border-b border-white/10 bg-coal p-5 sm:mt-3 sm:rounded-3xl sm:border sm:p-6">
