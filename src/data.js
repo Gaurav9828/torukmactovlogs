@@ -70,26 +70,35 @@ export const WAYPOINTS = [
   },
 ]
 
+// Ride dates. Delhi riders start 24 Dec; Gorakhpur riders join 25 Dec and ride with the group.
+export const RIDE = {
+  start: '2026-12-24',
+  startLabel: 'Thu, 24 Dec 2026',
+  startShort: '24 Dec',
+  joinShort: '25 Dec',
+  endShort: '29 Dec',
+}
+
 export const ITINERARY = {
   A: {
-    label: 'Option A', title: '6-Day Delhi Start', short: 'Ex-Delhi · 6 Days',
+    label: 'Option A', title: '6-Day Delhi Start', short: 'Ex-Delhi · 6 Days · 24–29 Dec', starts: '24 Dec 2026',
     days: [
-      { day: 1, from: 'delhi', to: 'gorakhpur', title: 'Flag-off & the long haul east', km: '~780 km' },
-      { day: 2, from: 'gorakhpur', to: 'raxaul', title: 'Meetup hub → Raxaul border', km: '~250 km' },
-      { day: 3, from: 'raxaul', to: 'sindhuli', title: 'Bhansar entry → Sindhuli ridge', km: '~190 km' },
-      { day: 4, from: 'sindhuli', to: 'jiri', title: 'Khurkot hills → Jiri roadhead', km: '~150 km' },
-      { day: 5, from: 'jiri', to: 'salleri', title: 'The unmapped shortcut to Salleri', km: 'Trail day' },
-      { day: 6, from: 'salleri', to: 'taksindu', title: 'Summit push to Taksindu & campfire finale', km: 'Climb day' },
+      { day: 1, date: '2026-12-24', dateLabel: '24 Dec', weekday: 'Thu', from: 'delhi', to: 'gorakhpur', title: 'Flag-off & the long haul east', km: '~780 km' },
+      { day: 2, date: '2026-12-25', dateLabel: '25 Dec', weekday: 'Fri', from: 'gorakhpur', to: 'raxaul', title: 'Meetup hub → Raxaul border', km: '~250 km' },
+      { day: 3, date: '2026-12-26', dateLabel: '26 Dec', weekday: 'Sat', from: 'raxaul', to: 'sindhuli', title: 'Bhansar entry → Sindhuli ridge', km: '~190 km' },
+      { day: 4, date: '2026-12-27', dateLabel: '27 Dec', weekday: 'Sun', from: 'sindhuli', to: 'jiri', title: 'Khurkot hills → Jiri roadhead', km: '~150 km' },
+      { day: 5, date: '2026-12-28', dateLabel: '28 Dec', weekday: 'Mon', from: 'jiri', to: 'salleri', title: 'The unmapped shortcut to Salleri', km: 'Trail day' },
+      { day: 6, date: '2026-12-29', dateLabel: '29 Dec', weekday: 'Tue', from: 'salleri', to: 'taksindu', title: 'Summit push to Taksindu & campfire finale', km: 'Climb day' },
     ],
   },
   B: {
-    label: 'Option B', title: '5-Day Gorakhpur Start', short: 'Ex-Gorakhpur · 5 Days',
+    label: 'Option B', title: '5-Day Gorakhpur Start', short: 'Ex-Gorakhpur · 5 Days · 25–29 Dec', starts: '25 Dec 2026',
     days: [
-      { day: 1, from: 'gorakhpur', to: 'raxaul', title: 'Meetup hub → Raxaul border', km: '~250 km' },
-      { day: 2, from: 'raxaul', to: 'sindhuli', title: 'Bhansar entry → Sindhuli ridge', km: '~190 km' },
-      { day: 3, from: 'sindhuli', to: 'jiri', title: 'Khurkot hills → Jiri roadhead', km: '~150 km' },
-      { day: 4, from: 'jiri', to: 'salleri', title: 'The unmapped shortcut to Salleri', km: 'Trail day' },
-      { day: 5, from: 'salleri', to: 'taksindu', title: 'Summit push to Taksindu & campfire finale', km: 'Climb day' },
+      { day: 1, date: '2026-12-25', dateLabel: '25 Dec', weekday: 'Fri', from: 'gorakhpur', to: 'raxaul', title: 'Meetup hub → Raxaul border', km: '~250 km' },
+      { day: 2, date: '2026-12-26', dateLabel: '26 Dec', weekday: 'Sat', from: 'raxaul', to: 'sindhuli', title: 'Bhansar entry → Sindhuli ridge', km: '~190 km' },
+      { day: 3, date: '2026-12-27', dateLabel: '27 Dec', weekday: 'Sun', from: 'sindhuli', to: 'jiri', title: 'Khurkot hills → Jiri roadhead', km: '~150 km' },
+      { day: 4, date: '2026-12-28', dateLabel: '28 Dec', weekday: 'Mon', from: 'jiri', to: 'salleri', title: 'The unmapped shortcut to Salleri', km: 'Trail day' },
+      { day: 5, date: '2026-12-29', dateLabel: '29 Dec', weekday: 'Tue', from: 'salleri', to: 'taksindu', title: 'Summit push to Taksindu & campfire finale', km: 'Climb day' },
     ],
   },
 }
@@ -114,8 +123,8 @@ export const GEAR = [
 ]
 
 export const HUBS = [
-  { value: 'New Delhi - 6 Days', label: 'New Delhi · 6 Days (Option A)', option: 'A' },
-  { value: 'Gorakhpur / UP / Bihar - 5 Days', label: 'Gorakhpur / UP / Bihar · 5 Days (Option B)', option: 'B' },
+  { value: 'New Delhi - 6 Days', label: 'New Delhi · starts 24 Dec · 6 days', option: 'A' },
+  { value: 'Gorakhpur / UP / Bihar - 5 Days', label: 'Gorakhpur / UP / Bihar · starts 25 Dec · 5 days', option: 'B' },
   { value: 'Other', label: 'Other (tell us in the DM)', option: null },
 ]
 

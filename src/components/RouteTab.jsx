@@ -269,7 +269,7 @@ export default function RouteTab({ onClaim }) {
                 className={`min-w-[190px] snap-start rounded-xl border p-4 text-left transition sm:min-w-0 ${on ? 'border-ember bg-ember/10' : 'border-white/[0.08] bg-white/[0.02] hover:border-white/25'}`}
               >
                 <div className="flex items-center justify-between">
-                  <span className={`font-mono text-xs font-semibold ${on ? 'text-ember' : 'text-glacier'}`}>DAY {String(d.day).padStart(2, '0')}</span>
+                  <span className={`font-mono text-xs font-semibold ${on ? 'text-ember' : 'text-glacier'}`}>DAY {String(d.day).padStart(2, '0')} · {d.weekday} {d.dateLabel}</span>
                   <span className={`font-mono text-[0.65rem] ${isTrail ? 'text-ember' : 'text-steel'}`}>{d.km}</span>
                 </div>
                 <div className="mt-2 font-display text-[0.95rem] uppercase leading-snug tracking-wide text-snow">{d.title}</div>

@@ -4,7 +4,7 @@ import { SmartImg, Topo } from './ui'
 import { FEE, rupee } from '../data'
 
 const TELEMETRY = [
-  { icon: CalendarDays, k: 'Duration', v: '6 Days', sub: 'Ex-Delhi · 5 Days Ex-Gorakhpur' },
+  { icon: CalendarDays, k: 'Flag-off', v: '24 Dec 2026', sub: 'New Delhi · Gorakhpur joins 25 Dec' },
   { icon: Bike, k: 'Bike Eligibility', v: '125cc+', sub: 'Serviced motorcycles only' },
   { icon: Ticket, k: 'Joining Fee', v: rupee(FEE.total), strike: FEE.original && rupee(FEE.original), sub: FEE.original ? 'Launch offer · first group ride' : '50% advance locks your slot' },
   { icon: Trophy, k: 'Grand Prize', v: 'Action Cam', sub: 'or riding gear · contest' },

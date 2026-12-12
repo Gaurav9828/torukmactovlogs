@@ -1,6 +1,7 @@
 import { ArrowRight, Clapperboard, Flame, Gauge, MapPinOff, Mountain, Plane, Radio, Waves } from 'lucide-react'
 import { SOCIAL } from '../config'
 import { SectionHeading, Topo } from './ui'
+import RideCalendar from './RideCalendar'
 
 const CHALLENGES = [
   {
@@ -69,6 +70,8 @@ export default function ExpeditionTab({ onClaim }) {
           ))}
         </div>
       </div>
+
+      <RideCalendar />
 
       <div className="glass relative mt-16 flex flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl p-7 sm:flex-row sm:items-center sm:p-9">
         <Topo seed={4} rings={6} />

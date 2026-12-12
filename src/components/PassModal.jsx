@@ -16,6 +16,7 @@ function buildMessage(d) {
     `Phone: ${d.phone}`,
     d.instagram ? `Instagram: ${d.instagram}` : null,
     `Joining point: ${d.hub}`,
+    `Ride: Delhi flag-off Thu 24 Dec 2026 (Gorakhpur joins 25 Dec), Taksindu 29 Dec`,
     `Bike: ${d.bike} · ${d.cc}cc`,
     `Ownership: ${d.ownership}`,
     `Experience: ${d.experience}`,
@@ -114,7 +115,7 @@ export default function PassModal({ data, onClose }) {
             <div className="col-span-2">
               <dt className="tag text-[0.58rem] text-steel">Starting hub</dt>
               <dd className="mt-1 font-display text-lg uppercase tracking-wide text-snow">{data.hub}</dd>
-              {plan && <dd className="font-mono text-xs text-glacier">{plan.label} · {plan.days.length} days · flag-off Day 1</dd>}
+              {plan && <dd className="font-mono text-xs text-glacier">Starts {plan.starts} · {plan.days.length} days · Taksindu 29 Dec</dd>}
             </div>
             <div>
               <dt className="tag text-[0.58rem] text-steel">Machine</dt>
