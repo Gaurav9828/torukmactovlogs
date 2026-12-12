@@ -6,7 +6,7 @@
  *
  * What it does
  *  - Website form submits  → a new row in the "Applications" tab (Status = Pending).
- *  - You change Status to "Confirmed" once a rider pays the ₹2,500 advance.
+ *  - You change Status to "Confirmed" once a rider pays the advance.
  *  - Website asks for slots → gets ONLY the counts (total / confirmed / available),
  *    never anyone's name or phone number.
  *  - Total number of slots lives in the "Settings" tab, cell B1.

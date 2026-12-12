@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { TABS } from '../data'
+import { FEE, TABS, rupee } from '../data'
 
 function Logo() {
   return (
@@ -81,8 +81,8 @@ export default function Header({ active, onSelect, onClaim }) {
           <TabPills active={active} onSelect={onSelect} />
         </nav>
         <button onClick={onClaim} className="btn-ember flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2.5 text-[0.8rem] sm:px-5 sm:text-sm">
-          <span className="hidden sm:inline">Claim your slot — ₹4,999</span>
-          <span className="sm:hidden">Claim slot · ₹4,999</span>
+          <span className="hidden sm:inline">Claim your slot — {rupee(FEE.total)}</span>
+          <span className="sm:hidden">Claim slot · {rupee(FEE.total)}</span>
           <ArrowRight size={16} className="hidden sm:block" />
         </button>
       </div>

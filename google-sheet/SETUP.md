@@ -1,7 +1,7 @@
 # Connect the website to your Google Sheet (about 5 minutes)
 
 Every application from the website lands as a new row in a Google Sheet in your Drive.
-You mark riders as **Confirmed** once they pay the ₹2,500 advance, and the website shows
+You mark riders as **Confirmed** once they pay the advance, and the website shows
 live **confirmed / available slots** from that sheet.
 
 You can download the sheet as Excel any time: **File › Download › Microsoft Excel (.xlsx)**.

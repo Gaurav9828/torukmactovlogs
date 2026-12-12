@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AlertTriangle, ArrowRight, Fuel, Home, Landmark, Mountain, MoveUpRight, Soup, Wallet } from 'lucide-react'
-import { BUDGET, FEE, ITINERARY, WAYPOINTS } from '../data'
+import { BUDGET, FEE, ITINERARY, WAYPOINTS, rupee } from '../data'
 import { DifficultyBars, SectionHeading } from './ui'
 
 const byId = Object.fromEntries(WAYPOINTS.map((w) => [w.id, w]))
@@ -283,7 +283,12 @@ export default function RouteTab({ onClaim }) {
       <div className="mt-14 grid gap-4 md:grid-cols-2">
         <div className="relative overflow-hidden rounded-2xl border border-ember/35 bg-gradient-to-br from-ember/15 via-ember/[0.04] to-transparent p-7">
           <div className="flex items-center gap-2"><Landmark size={18} className="text-ember" /><span className="tag text-ember">Joining fee</span></div>
-          <div className="mt-3 font-display text-6xl font-bold text-snow">₹{fmt(FEE.total)}</div>
+          {FEE.original && <div className="tag mt-3 inline-block rounded-md bg-glacier/15 px-2 py-1 text-[0.6rem] text-glacier">{FEE.offer}</div>}
+          <div className="mt-3 flex flex-wrap items-baseline gap-3">
+            <span className="font-display text-6xl font-bold text-snow">{rupee(FEE.total)}</span>
+            {FEE.original && <span className="font-mono text-xl text-steel line-through decoration-ember">{rupee(FEE.original)}</span>}
+            {FEE.original && <span className="rounded-md bg-ember px-2 py-1 font-mono text-xs font-semibold text-white">SAVE {rupee(FEE.original - FEE.total)}</span>}
+          </div>
           <div className="mt-6 space-y-3">
             <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-ink/50 p-3.5">
               <div><div className="font-display uppercase tracking-wide text-snow">Advance to lock your slot</div><div className="text-xs text-steel">Secures your rider slot</div></div>

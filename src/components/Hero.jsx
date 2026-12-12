@@ -1,11 +1,12 @@
 import { ArrowRight, Bike, CalendarDays, Play, Ticket, Trophy } from 'lucide-react'
 import { IMAGES, SOCIAL } from '../config'
 import { SmartImg, Topo } from './ui'
+import { FEE, rupee } from '../data'
 
 const TELEMETRY = [
   { icon: CalendarDays, k: 'Duration', v: '6 Days', sub: 'Ex-Delhi · 5 Days Ex-Gorakhpur' },
   { icon: Bike, k: 'Bike Eligibility', v: '125cc+', sub: 'Serviced motorcycles only' },
-  { icon: Ticket, k: 'Joining Fee', v: '₹4,999', sub: '50% advance locks your slot' },
+  { icon: Ticket, k: 'Joining Fee', v: rupee(FEE.total), strike: FEE.original && rupee(FEE.original), sub: FEE.original ? 'Launch offer · first group ride' : '50% advance locks your slot' },
   { icon: Trophy, k: 'Grand Prize', v: 'Action Cam', sub: 'or riding gear · contest' },
 ]
 
@@ -42,9 +43,18 @@ export default function Hero({ onClaim, onRoute, slots }) {
           Leave Google Maps behind. Cross hanging suspension bridges, conquer remote Nepali trekking trails, and witness Mount Everest from your saddle.
         </p>
 
-        <div className="fade-up mt-8 flex flex-col gap-3 [animation-delay:240ms] sm:flex-row">
+        {FEE.original && (
+          <div className="fade-up mt-7 inline-flex w-fit flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-glacier/30 bg-glacier/10 px-4 py-2.5 [animation-delay:200ms]">
+            <span className="tag text-[0.62rem] text-glacier">{FEE.offer}</span>
+            <span className="font-mono text-sm text-steel line-through decoration-ember/80">{rupee(FEE.original)}</span>
+            <span className="font-display text-lg font-semibold text-snow">{rupee(FEE.total)}</span>
+            <span className="rounded-md bg-ember px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold text-white">SAVE {rupee(FEE.original - FEE.total)}</span>
+          </div>
+        )}
+
+        <div className="fade-up mt-6 flex flex-col gap-3 [animation-delay:240ms] sm:flex-row">
           <button onClick={onClaim} className="btn-ember flex items-center justify-center gap-2 rounded-xl px-7 py-4 text-base">
-            Claim your slot — ₹4,999 <ArrowRight size={18} />
+            Claim your slot — {rupee(FEE.total)} <ArrowRight size={18} />
           </button>
           <button onClick={onRoute} className="glass flex items-center justify-center gap-2 rounded-xl px-6 py-4 font-display text-base uppercase tracking-[0.06em] text-snow transition hover:border-glacier/50">
             Explore the route
@@ -58,12 +68,15 @@ export default function Hero({ onClaim, onRoute, slots }) {
 
       <div className="relative mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6">
         <div className="glass grid grid-cols-2 overflow-hidden rounded-2xl lg:grid-cols-4">
-          {TELEMETRY.map(({ icon: Icon, k, v, sub }, i) => (
+          {TELEMETRY.map(({ icon: Icon, k, v, strike, sub }, i) => (
             <div key={k} className={`flex gap-3 p-4 sm:p-5 ${i % 2 ? 'border-l border-white/[0.06]' : ''} ${i > 1 ? 'border-t border-white/[0.06] lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
               <Icon size={18} className="mt-0.5 hidden shrink-0 text-glacier sm:block" />
               <div className="min-w-0">
                 <div className="tag text-[0.6rem] text-glacier">{k}:</div>
-                <div className="mt-1 font-display text-xl font-semibold uppercase text-snow sm:text-2xl">{v}</div>
+                <div className="mt-1 flex items-baseline gap-2 font-display text-xl font-semibold uppercase text-snow sm:text-2xl">
+                  {v}
+                  {strike && <span className="font-mono text-xs font-normal text-steel line-through decoration-ember/80 sm:text-sm">{strike}</span>}
+                </div>
                 <div className="mt-0.5 text-xs leading-snug text-steel">{sub}</div>
               </div>
             </div>

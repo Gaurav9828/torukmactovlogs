@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AlertTriangle, ArrowRight, Check, Loader2, Lock, Users } from 'lucide-react'
 import { submitApplication } from '../sheet'
-import { EXPERIENCE, HUBS, OWNERSHIP } from '../data'
+import { EXPERIENCE, FEE, HUBS, OWNERSHIP, rupee } from '../data'
 import PassModal from './PassModal'
 import { Topo } from './ui'
 
@@ -14,7 +14,7 @@ const EMPTY = {
 const CONFIRMS = [
   { key: 'docs', text: 'I have a valid RC & Driving Licence (plus Nepal border ID)' },
   { key: 'gear', text: 'I own full riding gear (Helmet, Jacket + Winter Liner, Knee & Elbow Guards) & Puncture/Toolkit' },
-  { key: 'budget', text: 'I understand the personal trip budget is ₹15,000–₹30,000 and the joining fee is ₹4,999 (50% advance)' },
+  { key: 'budget', text: `I understand the personal trip budget is ₹15,000–₹30,000 and the joining fee is ${rupee(FEE.total)}${FEE.original ? ' (launch offer)' : ''}, with a 50% advance` },
 ]
 
 const FIELD_NAMES = {
@@ -175,7 +175,7 @@ export default function Registration({ slots, onSlots }) {
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-steel">
             Two minutes. Three sections. Get your Expedition Pass instantly, then send it to {` `}
-            <span className="text-snow">@torukmactovlogs</span> on WhatsApp or Instagram to lock your seat with the ₹2,500 advance.
+            <span className="text-snow">@torukmactovlogs</span> on WhatsApp or Instagram to lock your seat with the {rupee(FEE.advance)} advance.
           </p>
 
           <ol className="mt-8 space-y-3">

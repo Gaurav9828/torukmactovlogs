@@ -10,7 +10,7 @@ import GearTab from './components/GearTab'
 import Registration from './components/Registration'
 import { InstagramIcon, Topo, YouTubeIcon } from './components/ui'
 import { SOCIAL } from './config'
-import { TABS } from './data'
+import { FEE, TABS, rupee } from './data'
 import { useSlots } from './sheet'
 
 const PANELS = { expedition: ExpeditionTab, route: RouteTab, host: HostTab, gallery: GalleryTab, gear: GearTab }
@@ -120,7 +120,7 @@ export default function App() {
       {/* Mobile sticky CTA for riders arriving from Reels */}
       <div className={`fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-ink/90 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl transition-transform duration-300 sm:hidden ${showBar ? 'translate-y-0' : 'translate-y-full'}`}>
         <button onClick={claim} className="btn-ember flex w-full items-center justify-center gap-2 rounded-xl py-3.5">
-          Claim your slot — ₹4,999 <ArrowRight size={18} />
+          Claim your slot — {rupee(FEE.total)} <ArrowRight size={18} />
         </button>
       </div>
     </div>

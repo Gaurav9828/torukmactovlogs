@@ -1,7 +1,16 @@
 /* Expedition content: route, gear list and copy.
    Altitudes are in feet (elevFt) and, like the coordinates, approximate; edit freely. */
 
-export const FEE = { total: 4999, advance: 2500, onStart: 2499 }
+/* Joining fee. Launch offer for the first group ride: ₹4,999 → ₹3,499.
+   To end the offer later, set total back to 4999 and original to null.  */
+export const FEE = {
+  total: 3499,
+  original: 4999,
+  advance: 1750, // 50% to lock the slot
+  onStart: 1749, // balance on ride start day
+  offer: 'Launch offer · First group ride',
+}
+export const rupee = (n) => '₹' + Number(n).toLocaleString('en-IN')
 export const BUDGET = '₹15,000 – ₹30,000'
 
 export const TABS = [

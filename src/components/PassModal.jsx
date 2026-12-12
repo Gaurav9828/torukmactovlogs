@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Check, Copy, Mountain, X } from 'lucide-react'
 import { SOCIAL } from '../config'
-import { FEE, HUBS, ITINERARY } from '../data'
+import { FEE, HUBS, ITINERARY, rupee } from '../data'
 import { InstagramIcon, Topo, WhatsAppIcon } from './ui'
 
 function buildMessage(d) {
@@ -20,9 +20,9 @@ function buildMessage(d) {
     '',
     '✅ RC, DL & Nepal border ID ready',
     '✅ Full riding gear + puncture/toolkit',
-    '✅ Budget ₹15,000–₹30,000 & joining fee ₹4,999 understood',
+    `✅ Budget ₹15,000–₹30,000 & joining fee ${rupee(FEE.total)}${FEE.original ? ' (launch offer)' : ''} understood`,
     '',
-    'Please share the details to pay the ₹2,500 advance and lock my slot.',
+    `Please share the details to pay the ${rupee(FEE.advance)} advance and lock my slot.`,
   ]
     .filter((l) => l !== null)
     .join('\n')
