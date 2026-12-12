@@ -9,7 +9,9 @@ const TELEMETRY = [
   { icon: Trophy, k: 'Grand Prize', v: 'Action Cam', sub: 'or riding gear · contest' },
 ]
 
-export default function Hero({ onClaim, onRoute }) {
+export default function Hero({ onClaim, onRoute, slots }) {
+  const live = slots && slots.total > 0
+  const full = live && slots.available <= 0
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-36 lg:pt-32">
       <div className="absolute inset-0 -z-10">
@@ -25,7 +27,10 @@ export default function Hero({ onClaim, onRoute }) {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-ember" />
           </span>
-          <span className="tag text-[0.62rem] text-ember sm:text-[0.68rem]">0.0001% Exclusive Expedition • Limited Rider Slots</span>
+          <span className="tag text-[0.62rem] text-ember sm:text-[0.68rem]">
+            0.0001% Exclusive Expedition •{' '}
+            {live ? (full ? 'All slots confirmed · Waitlist open' : `Only ${slots.available} of ${slots.total} rider slots left`) : 'Limited Rider Slots'}
+          </span>
         </div>
 
         <h1 className="fade-up mt-6 max-w-5xl font-display text-[2.6rem] font-bold uppercase leading-[0.92] tracking-tight text-snow [animation-delay:80ms] sm:text-6xl lg:text-[5.4rem]">

@@ -55,10 +55,10 @@ function RouteMap({ option, selected, onSelect, activeSeg }) {
       </g>
 
       {/* Everest marker */}
-      <g transform="translate(955 56)">
+      <g transform="translate(972 50)">
         <path d="M0 -14 L11 6 L-11 6Z" fill="#F8FAFC" />
-        <text x="-14" y="-20" textAnchor="end" className="fill-snow font-mono" fontSize="15" fontWeight="600">EVEREST</text>
-        <text x="-14" y="-3" textAnchor="end" className="fill-glacier font-mono" fontSize="13">8,849 M</text>
+        <text x="-16" y="-14" textAnchor="end" className="fill-snow font-mono" fontSize="15" fontWeight="600">EVEREST</text>
+        <text x="-16" y="3" textAnchor="end" className="fill-glacier font-mono" fontSize="13">29,032 FT</text>
       </g>
 
       {/* Rivers */}
@@ -91,7 +91,7 @@ function RouteMap({ option, selected, onSelect, activeSeg }) {
         )
       })}
 
-      <text x="878" y="222" className="fill-ember font-mono" fontSize="12" fontWeight="600" letterSpacing="1.5">UNMAPPED</text>
+      <text x="836" y="246" className="fill-ember font-mono" fontSize="12" fontWeight="600" letterSpacing="1.5">UNMAPPED</text>
 
       {/* Waypoints */}
       {WAYPOINTS.map((w) => {
@@ -111,6 +111,7 @@ function RouteMap({ option, selected, onSelect, activeSeg }) {
             aria-label={`${w.name}, ${w.sub}`}
           >
             <circle r="30" fill="transparent" />
+            {w.destination && <path d="M0 -14 V-40 L18 -33 L0 -26" fill="#FF5A1F" stroke="#FF5A1F" strokeWidth="2" strokeLinejoin="round" />}
             {sel && <circle r="10" fill="none" stroke={w.unmapped ? '#FF5A1F' : '#38BDF8'} strokeWidth="2" className="pulse-ring" />}
             <circle r={sel ? 15 : 12} fill={sel ? (w.unmapped ? '#FF5A1F' : '#38BDF8') : '#0A0C10'} stroke={w.unmapped ? '#FF5A1F' : '#38BDF8'} strokeWidth="2.5" className="transition-all" />
             <text y="5" textAnchor="middle" fontSize="13" fontWeight="700" className={`font-mono ${sel ? 'fill-ink' : 'fill-snow'}`}>{w.n}</text>
@@ -119,7 +120,7 @@ function RouteMap({ option, selected, onSelect, activeSeg }) {
                 {w.name.split(' → ').pop().split(' · ')[0]}
               </text>
               <text x={right ? 24 : -24} y={12} textAnchor={right ? 'start' : 'end'} fontSize="12" className={`font-mono ${w.unmapped ? 'fill-ember' : 'fill-glacier'}`}>
-                {fmt(w.elev)} M
+                {fmt(w.elevFt)} FT
               </text>
             </g>
           </g>
@@ -131,11 +132,11 @@ function RouteMap({ option, selected, onSelect, activeSeg }) {
 
 function ElevationProfile({ option, selected, onSelect }) {
   const pts = WAYPOINTS.filter((w) => option === 'A' || w.optionB)
-  const max = 2600
+  const max = 11000
   const W = 600
   const H = 120
   const step = W / (pts.length - 1)
-  const coords = pts.map((w, i) => [i * step, H - (w.elev / max) * (H - 16) - 6])
+  const coords = pts.map((w, i) => [i * step, H - (w.elevFt / max) * (H - 16) - 6])
   const line = coords.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ')
   return (
     <svg viewBox={`-12 -8 ${W + 24} ${H + 30}`} className="h-28 w-full" aria-label="Elevation profile">
@@ -161,7 +162,7 @@ function ElevationProfile({ option, selected, onSelect }) {
 export default function RouteTab({ onClaim }) {
   const [option, setOption] = useState('A')
   const [day, setDay] = useState(null)
-  const [selected, setSelected] = useState('solu')
+  const [selected, setSelected] = useState('taksindu')
 
   const plan = ITINERARY[option]
   const wp = byId[selected]
@@ -215,7 +216,7 @@ export default function RouteTab({ onClaim }) {
           </div>
           <RouteMap option={option} selected={selected} onSelect={pickNode} activeSeg={activeSeg} />
           <div className="border-t border-white/[0.06] px-2 pt-3">
-            <div className="tag mb-1 text-[0.58rem] text-steel">Elevation profile (m)</div>
+            <div className="tag mb-1 text-[0.58rem] text-steel">Elevation profile (ft)</div>
             <ElevationProfile option={option} selected={selected} onSelect={pickNode} />
           </div>
         </div>
@@ -229,7 +230,7 @@ export default function RouteTab({ onClaim }) {
           </div>
           {wp.unmapped && (
             <div className="mt-4 flex items-center gap-2 rounded-lg border border-ember/40 bg-ember/10 px-3 py-2 text-sm text-ember">
-              <AlertTriangle size={16} /> Off-map section. Not on Google Maps.
+              <AlertTriangle size={16} /> {wp.destination ? 'Expedition finish line. Off-road climb.' : 'Off-map section. Not on Google Maps.'}
             </div>
           )}
           <h3 className="mt-4 font-display text-3xl font-bold uppercase leading-none tracking-wide text-snow">{wp.name}</h3>
@@ -238,8 +239,8 @@ export default function RouteTab({ onClaim }) {
           <div className="mt-6 grid grid-cols-3 gap-2">
             <div className="rounded-xl border border-white/[0.07] bg-ink/50 p-3">
               <Mountain size={15} className="text-glacier" />
-              <div className="mt-2 font-mono text-lg font-semibold text-snow">{fmt(wp.elev)}<span className="text-xs text-steel"> m</span></div>
-              <div className="tag text-[0.55rem] text-steel">Elevation{wp.unmapped ? '+' : ''}</div>
+              <div className="mt-2 font-mono text-lg font-semibold text-snow">{fmt(wp.elevFt)}<span className="text-xs text-steel"> ft</span></div>
+              <div className="tag text-[0.55rem] text-steel">Altitude · approx.</div>
             </div>
             <div className="col-span-2 rounded-xl border border-white/[0.07] bg-ink/50 p-3">
               <div className="flex items-center justify-between">

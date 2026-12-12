@@ -38,10 +38,17 @@ export function Topo({ className = '', seed = 1, rings = 9, color = 'rgba(148,16
   )
 }
 
-/* Image that falls back to a branded tile if the link is broken or offline. */
-export function SmartImg({ src, alt, className = '', label }) {
-  const [failed, setFailed] = useState(false)
-  if (failed || !src) {
+/* Image with an optional backup photo. `src` is a URL, or { src, fallback } from
+   config.js. If every photo fails, it shows a branded tile (or calls onMissing). */
+export function SmartImg({ src, alt, className = '', label, onMissing }) {
+  const list = (src && typeof src === 'object' ? [src.src, src.fallback] : [src]).filter(Boolean)
+  const [idx, setIdx] = useState(0)
+  const failed = idx >= list.length
+  const fail = () => {
+    if (idx + 1 >= list.length) onMissing?.()
+    setIdx((i) => i + 1)
+  }
+  if (failed) {
     return (
       <div className={`relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-coal via-ink to-[#1b1f2b] ${className}`}>
         <Topo seed={3} rings={6} />
@@ -52,7 +59,7 @@ export function SmartImg({ src, alt, className = '', label }) {
       </div>
     )
   }
-  return <img src={src} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} className={className} />
+  return <img src={list[idx]} alt={alt} loading="lazy" decoding="async" onError={fail} className={className} />
 }
 
 export function SectionHeading({ kicker, title, children, align = 'left' }) {

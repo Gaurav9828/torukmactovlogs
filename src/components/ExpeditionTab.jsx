@@ -13,7 +13,7 @@ const CHALLENGES = [
   },
   {
     icon: Mountain, code: '03 / SUMMIT VIEW', title: 'Everest From Your Saddle',
-    text: 'Ride through Salleri, Phaplu, and Phera for direct panoramic views of Mount Everest and its neighbouring peaks.',
+    text: 'Ride through Salleri and Phaplu up to Taksindu (around 10,000 ft) for direct panoramic views of Mount Everest and its neighbouring peaks.',
   },
   {
     icon: Gauge, code: '04 / 125CC+', title: '125cc+ Open Challenge',

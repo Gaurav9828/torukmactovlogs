@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { AlertTriangle, ArrowRight, Check, Loader2, Lock } from 'lucide-react'
-import { GOOGLE_FORM } from '../config'
+import { AlertTriangle, ArrowRight, Check, Loader2, Lock, Users } from 'lucide-react'
+import { submitApplication } from '../sheet'
 import { EXPERIENCE, HUBS, OWNERSHIP } from '../data'
 import PassModal from './PassModal'
 import { Topo } from './ui'
@@ -85,18 +85,38 @@ function Choice({ options, value, onChange, cols = 2 }) {
   )
 }
 
-async function sendToGoogleForm(data) {
-  if (!GOOGLE_FORM.formId) return
-  const body = new URLSearchParams()
-  Object.entries(GOOGLE_FORM.fields).forEach(([key, entry]) => body.append(entry, data[key] ?? ''))
-  try {
-    await fetch(`https://docs.google.com/forms/d/e/${GOOGLE_FORM.formId}/formResponse`, { method: 'POST', mode: 'no-cors', body })
-  } catch {
-    /* The pass and WhatsApp/DM follow-up still work if this fails. */
-  }
+export function SlotMeter({ slots }) {
+  if (!slots || !slots.total) return null
+  const full = slots.available <= 0
+  const pct = Math.min(100, Math.round((slots.confirmed / slots.total) * 100))
+  return (
+    <div className={`mt-8 rounded-2xl border p-5 ${full ? 'border-ember/50 bg-ember/10' : 'glass'}`}>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Users size={18} className={full ? 'text-ember' : 'text-glacier'} />
+          <span className="tag text-steel">Live rider slots</span>
+        </div>
+        <span className="relative flex h-2 w-2">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+        </span>
+      </div>
+      <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+        <div className="rounded-xl bg-ink/50 p-3"><div className="font-mono text-2xl font-semibold text-snow">{slots.total}</div><div className="tag text-[0.55rem] text-steel">Total</div></div>
+        <div className="rounded-xl bg-ink/50 p-3"><div className="font-mono text-2xl font-semibold text-emerald-400">{slots.confirmed}</div><div className="tag text-[0.55rem] text-steel">Confirmed</div></div>
+        <div className="rounded-xl bg-ink/50 p-3"><div className={`font-mono text-2xl font-semibold ${full ? 'text-ember' : 'text-glacier'}`}>{slots.available}</div><div className="tag text-[0.55rem] text-steel">Available</div></div>
+      </div>
+      <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/[0.06]">
+        <div className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-ember transition-all duration-700" style={{ width: `${pct}%` }} />
+      </div>
+      <p className="mt-3 text-sm text-steel">
+        {full ? <><span className="font-semibold text-ember">All slots are confirmed.</span> Apply now to join the waitlist.</> : slots.available <= 3 ? <><span className="font-semibold text-ember">Only {slots.available} left.</span> Slots are confirmed in order of advance payment.</> : 'Slots are confirmed in order of advance payment.'}
+      </p>
+    </div>
+  )
 }
 
-export default function Registration() {
+export default function Registration({ slots, onSlots }) {
   const [f, setF] = useState(EMPTY)
   const [touched, setTouched] = useState({})
   const [tried, setTried] = useState(false)
@@ -125,9 +145,10 @@ export default function Registration() {
       instagram: f.instagram ? '@' + f.instagram.trim().replace(/^@/, '') : '',
       submittedAt: new Date().toISOString(),
     }
-    await sendToGoogleForm(data)
+    const result = await submitApplication(data)
+    if (result.total !== undefined) onSlots?.({ total: result.total, confirmed: result.confirmed, pending: result.pending, available: result.available })
     setSending(false)
-    setPass(data)
+    setPass({ ...data, status: result.status || (slots && slots.available <= 0 ? 'Waitlist' : 'Pending'), saved: result.ok && !result.skipped, saveFailed: !result.ok })
   }
 
   const reset = () => {
@@ -167,6 +188,8 @@ export default function Registration() {
               </li>
             ))}
           </ol>
+
+          <SlotMeter slots={slots} />
 
           <div className="glass mt-8 flex items-center gap-3 rounded-xl p-4">
             <Lock size={18} className="shrink-0 text-glacier" />

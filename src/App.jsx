@@ -11,6 +11,7 @@ import Registration from './components/Registration'
 import { InstagramIcon, Topo, YouTubeIcon } from './components/ui'
 import { SOCIAL } from './config'
 import { TABS } from './data'
+import { useSlots } from './sheet'
 
 const PANELS = { expedition: ExpeditionTab, route: RouteTab, host: HostTab, gallery: GalleryTab, gear: GearTab }
 const fromHash = () => {
@@ -21,6 +22,7 @@ const fromHash = () => {
 export default function App() {
   const [tab, setTab] = useState(() => fromHash() || 'expedition')
   const [showBar, setShowBar] = useState(false)
+  const [slots, setSlots] = useSlots()
   const tabsRef = useRef(null)
 
   const scrollToTabs = () => {
@@ -74,7 +76,7 @@ export default function App() {
   return (
     <div className="min-h-screen overflow-x-clip bg-ink">
       <Header active={tab} onSelect={select} onClaim={claim} />
-      <Hero onClaim={claim} onRoute={() => select('route')} />
+      <Hero onClaim={claim} onRoute={() => select('route')} slots={slots} />
 
       <main ref={tabsRef} className="relative">
         <Topo seed={1} className="opacity-50" />
@@ -97,7 +99,7 @@ export default function App() {
         </div>
       </main>
 
-      <Registration />
+      <Registration slots={slots} onSlots={setSlots} />
 
       <footer className="border-t border-white/[0.06] bg-ink pb-28 pt-12 sm:pb-12">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6">

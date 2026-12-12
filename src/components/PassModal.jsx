@@ -82,13 +82,18 @@ export default function PassModal({ data, onClose }) {
               <span className="tag text-ember">Expedition pass · Solukhumbu</span>
             </div>
             <h3 id="pass-title" className="mt-4 font-display text-3xl font-bold uppercase leading-none text-snow sm:text-4xl">Application received</h3>
-            <p className="mt-2 text-sm text-steel">Welcome to the shortlist, {data.name.split(' ')[0]}. One step left: send this to {SOCIAL.handle}.</p>
+            <p className="mt-2 text-sm text-steel">
+              {data.status === 'Waitlist' ? `All slots are confirmed right now, ${data.name.split(' ')[0]}, so you're on the waitlist.` : `Welcome to the shortlist, ${data.name.split(' ')[0]}.`} One step left: send this to {SOCIAL.handle}.
+            </p>
+            {data.saveFailed && (
+              <p className="mt-3 rounded-lg border border-ember/40 bg-ember/10 px-3 py-2 text-xs text-ember">We couldn't save your application online. Please send it on WhatsApp below so it isn't lost.</p>
+            )}
 
             <div className="mt-6 rounded-2xl border border-ember/40 bg-ember/[0.08] p-4">
               <div className="tag text-[0.6rem] text-steel">Rider application ID</div>
               <div className="mt-1 flex items-center justify-between gap-3">
                 <span className="whitespace-nowrap font-mono text-xl font-semibold tracking-wider text-ember sm:text-3xl">{data.applicationId}</span>
-                <span className="tag rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-1 text-[0.55rem] text-amber-300">Pending review</span>
+                <span className="tag shrink-0 rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-1 text-[0.55rem] text-amber-300">{data.status === 'Waitlist' ? 'Waitlist' : 'Pending review'}</span>
               </div>
             </div>
           </div>

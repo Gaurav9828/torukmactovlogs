@@ -54,7 +54,10 @@ function Lightbox({ items, index, onClose, onStep }) {
 export default function GalleryTab() {
   const [filter, setFilter] = useState('all')
   const [open, setOpen] = useState(null)
-  const items = useMemo(() => (filter === 'all' ? GALLERY : GALLERY.filter((g) => g.category === filter)), [filter])
+  const [missing, setMissing] = useState(() => new Set())
+  const photos = useMemo(() => GALLERY.filter((g) => !missing.has(g.src)), [missing])
+  const items = useMemo(() => (filter === 'all' ? photos : photos.filter((g) => g.category === filter)), [filter, photos])
+  const markMissing = useCallback((src) => setMissing((m) => new Set(m).add(src)), [])
   const step = useCallback((d) => setOpen((i) => (i + d + items.length) % items.length), [items.length])
   const close = useCallback(() => setOpen(null), [])
 
@@ -84,7 +87,7 @@ export default function GalleryTab() {
       {/* Filters */}
       <div className="no-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
         {FILTERS.map((f) => {
-          const count = f.id === 'all' ? GALLERY.length : GALLERY.filter((g) => g.category === f.id).length
+          const count = f.id === 'all' ? photos.length : photos.filter((g) => g.category === f.id).length
           return (
             <button
               key={f.id}
@@ -109,7 +112,7 @@ export default function GalleryTab() {
             className="fade-up group relative mb-3 block w-full overflow-hidden rounded-2xl border border-white/[0.08] text-left sm:mb-4"
             style={{ animationDelay: `${i * 40}ms`, breakInside: 'avoid' }}
           >
-            <SmartImg src={g.src} alt={g.title} className={`w-full object-cover transition duration-700 group-hover:scale-110 ${g.shape === 'tall' ? 'aspect-[9/16]' : 'aspect-[4/3]'}`} />
+            <SmartImg src={g.src} alt={g.title} onMissing={g.optional ? () => markMissing(g.src) : undefined} className={`w-full object-cover transition duration-700 group-hover:scale-110 ${g.shape === 'tall' ? 'aspect-[9/16]' : 'aspect-[4/3]'}`} />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-transparent opacity-80 transition group-hover:opacity-100" />
             <span className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-ink/60 text-snow opacity-0 backdrop-blur transition group-hover:opacity-100"><Expand size={14} /></span>
             <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">

@@ -1,5 +1,5 @@
 /* Expedition content: route, gear list and copy.
-   Elevations and coordinates are approximate; edit freely. */
+   Altitudes are in feet (elevFt) and, like the coordinates, approximate; edit freely. */
 
 export const FEE = { total: 4999, advance: 2500, onStart: 2499 }
 export const BUDGET = '₹15,000 – ₹30,000'
@@ -16,39 +16,45 @@ export const TABS = [
 export const WAYPOINTS = [
   {
     id: 'delhi', n: 1, name: 'New Delhi', sub: 'Flag-off',
-    x: 90, y: 400, elev: 216, coords: '28.61°N 77.21°E', difficulty: 1, terrain: 'Highway cruise',
+    x: 90, y: 400, elevFt: 710, coords: '28.61°N 77.21°E', difficulty: 1, terrain: 'Highway cruise',
     text: 'Day 1 flag-off at dawn. Long, fast expressway and NH miles east across the Gangetic plains. Hydrate, stretch, and keep the convoy tight.',
     optionA: true, optionB: false,
   },
   {
     id: 'gorakhpur', n: 2, name: 'Gorakhpur · Kushinagar · Basti', sub: 'Rider meetup hub',
-    x: 390, y: 418, elev: 84, coords: '26.76°N 83.37°E', difficulty: 1, terrain: 'Plains tarmac',
+    x: 390, y: 418, elevFt: 280, coords: '26.76°N 83.37°E', difficulty: 1, terrain: 'Plains tarmac',
     text: 'The UP/Bihar meetup point where the 5-day crew links up with the Delhi convoy. Final bike checks, fuel up, and a briefing before the border run.',
     optionA: true, optionB: true,
   },
   {
     id: 'raxaul', n: 3, name: 'Gopalganj & Motihari → Raxaul', sub: 'India–Nepal border',
-    x: 575, y: 392, elev: 70, coords: '26.98°N 84.85°E', difficulty: 2, terrain: 'Border town traffic',
+    x: 575, y: 392, elevFt: 230, coords: '26.98°N 84.85°E', difficulty: 2, terrain: 'Border town traffic',
     text: 'Through Gopalganj and Motihari to the Raxaul–Birgunj crossing. Customs and Bhansar (vehicle entry permit) paperwork for every bike. Originals only.',
     optionA: true, optionB: true,
   },
   {
     id: 'sindhuli', n: 4, name: 'Khurkot → Sindhuli Gadhi', sub: 'Ridge climb',
-    x: 700, y: 318, elev: 1300, coords: '27.28°N 85.97°E', difficulty: 3, terrain: 'Twisty mountain tarmac',
+    x: 690, y: 322, elevFt: 4270, coords: '27.28°N 85.97°E', difficulty: 3, terrain: 'Twisty mountain tarmac',
     text: 'The plains end and the hairpins begin. A flowing BP Highway climb over the Sindhuli Gadhi ridge with drops on one side and the Sunkoshi below.',
     optionA: true, optionB: true,
   },
   {
     id: 'jiri', n: 5, name: 'Jiri', sub: 'Gateway to Everest',
-    x: 805, y: 240, elev: 1905, coords: '27.63°N 86.23°E', difficulty: 3, terrain: 'Last conventional roadhead',
+    x: 780, y: 255, elevFt: 6250, coords: '27.63°N 86.23°E', difficulty: 3, terrain: 'Last conventional roadhead',
     text: 'The historic starting point of the classic Everest trek and the last place Google Maps still makes sense. Refuel, regroup, rest.',
     optionA: true, optionB: true,
   },
   {
-    id: 'solu', n: 6, name: 'Salleri · Phaplu · Phera', sub: 'Unmapped shortcut · Solukhumbu',
-    x: 915, y: 150, elev: 2400, coords: '27.50°N 86.58°E', difficulty: 5, terrain: 'Extreme off-road trekking trail',
-    text: 'The shortcut that is not on any map: trekker trails, narrow wire suspension bridges, river crossings and loose rocky climbs. The payoff: Everest and its sibling peaks, straight from the saddle.',
+    id: 'salleri', n: 6, name: 'Salleri · Phaplu', sub: 'Unmapped shortcut · Solukhumbu',
+    x: 865, y: 188, elevFt: 7840, coords: '27.50°N 86.58°E', difficulty: 5, terrain: 'Extreme off-road trekking trail',
+    text: 'The shortcut that is not on any map: trekker trails, narrow wire suspension bridges, river crossings and loose rocky climbs, ending in Salleri, the district headquarters of Solukhumbu.',
     optionA: true, optionB: true, unmapped: true,
+  },
+  {
+    id: 'taksindu', n: 7, name: 'Taksindu', sub: 'Expedition destination · Everest viewpoint',
+    x: 935, y: 122, elevFt: 10270, coords: '27.59°N 86.67°E', difficulty: 5, terrain: 'Steep off-road mountain climb',
+    text: 'The summit push beyond Salleri: a steep, rocky climb to Taksindu at roughly 10,000 ft. The finish line, with Mount Everest and its sibling peaks laid out in front of your saddle.',
+    optionA: true, optionB: true, unmapped: true, destination: true,
   },
 ]
 
@@ -60,8 +66,8 @@ export const ITINERARY = {
       { day: 2, from: 'gorakhpur', to: 'raxaul', title: 'Meetup hub → Raxaul border', km: '~250 km' },
       { day: 3, from: 'raxaul', to: 'sindhuli', title: 'Bhansar entry → Sindhuli ridge', km: '~190 km' },
       { day: 4, from: 'sindhuli', to: 'jiri', title: 'Khurkot hills → Jiri roadhead', km: '~150 km' },
-      { day: 5, from: 'jiri', to: 'solu', title: 'The unmapped shortcut', km: 'Trail day' },
-      { day: 6, from: 'solu', to: 'solu', title: 'Everest viewpoints & campfire finale', km: 'Loop' },
+      { day: 5, from: 'jiri', to: 'salleri', title: 'The unmapped shortcut to Salleri', km: 'Trail day' },
+      { day: 6, from: 'salleri', to: 'taksindu', title: 'Summit push to Taksindu & campfire finale', km: 'Climb day' },
     ],
   },
   B: {
@@ -70,8 +76,8 @@ export const ITINERARY = {
       { day: 1, from: 'gorakhpur', to: 'raxaul', title: 'Meetup hub → Raxaul border', km: '~250 km' },
       { day: 2, from: 'raxaul', to: 'sindhuli', title: 'Bhansar entry → Sindhuli ridge', km: '~190 km' },
       { day: 3, from: 'sindhuli', to: 'jiri', title: 'Khurkot hills → Jiri roadhead', km: '~150 km' },
-      { day: 4, from: 'jiri', to: 'solu', title: 'The unmapped shortcut', km: 'Trail day' },
-      { day: 5, from: 'solu', to: 'solu', title: 'Everest viewpoints & campfire finale', km: 'Loop' },
+      { day: 4, from: 'jiri', to: 'salleri', title: 'The unmapped shortcut to Salleri', km: 'Trail day' },
+      { day: 5, from: 'salleri', to: 'taksindu', title: 'Summit push to Taksindu & campfire finale', km: 'Climb day' },
     ],
   },
 }

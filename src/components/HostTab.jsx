@@ -11,7 +11,7 @@ const STATS = [
 
 /* SWAP: images for these cards live in src/config.js → MILESTONE_IMAGES */
 const MILESTONES = [
-  { img: MILESTONE_IMAGES.gs, icon: BadgeCheck, stat: '3 YRS', title: 'BMW R 1250 GS Adventure', text: 'Three years of high-altitude flagship touring on the big GS.' },
+  { img: MILESTONE_IMAGES.gs, icon: BadgeCheck, stat: '3 YRS', title: 'BMW R 1250 GS Adventure Kalamata', text: 'Three years of high-altitude flagship touring on the big GS.' },
   { img: MILESTONE_IMAGES.passes, icon: Mountain, stat: '7–8 YRS', title: 'Ladakh, Spiti & Munsiyari', text: 'Seven to eight years of extreme Himalayan pass conquest.' },
   { img: MILESTONE_IMAGES.recon, icon: MapPinned, stat: 'RECON ✓', title: 'Previous Jiri & Solukhumbu Recon', text: 'Successfully mapped the unmapped Everest trail you will ride.' },
   { img: MILESTONE_IMAGES.community, icon: Users, stat: SOCIAL.youtubeSubscribers, title: `${SOCIAL.youtubeSubscribers} YouTube Community`, text: 'Built in two years of raw, unfiltered moto-storytelling.' },
@@ -29,7 +29,7 @@ export default function HostTab() {
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-coal" />
           <div className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full border border-white/10 bg-ink/70 px-3 py-1.5 backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-glacier" />
-            <span className="tag text-[0.6rem] text-snow">BMW R 1250 GS Adventure</span>
+            <span className="tag text-[0.6rem] text-snow">BMW R 1250 GSA · Kalamata</span>
           </div>
         </div>
 
@@ -44,7 +44,7 @@ export default function HostTab() {
 
             <p className="mt-6 leading-relaxed text-steel">
               Over a decade on two wheels and 7–8 years spent mastering extreme Himalayan terrain. For the past three years Toruk Macto has piloted a{' '}
-              <span className="text-snow">BMW R 1250 GS Adventure</span> across the toughest passes in the range, and built{' '}
+              <span className="text-snow">BMW R 1250 GS Adventure Kalamata</span> across the toughest passes in the range, and built{' '}
               <span className="text-snow">Toruk Macto Vlogs</span> into an {SOCIAL.youtubeSubscribers} organic YouTube community in just two years.
             </p>
             <p className="mt-3 leading-relaxed text-steel">This route was not found online. It was scouted, ridden and filmed first, and now it is open to a handful of riders.</p>
