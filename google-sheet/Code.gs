@@ -19,7 +19,7 @@ const STATUSES = ['Pending', 'Confirmed', 'Waitlist', 'Rejected']
 const HEADERS = [
   'Submitted at', 'Application ID', 'Status', 'Full name', 'Age', 'Phone', 'Instagram',
   'Joining point', 'Motorcycle', 'Engine cc', 'Ownership', 'Experience', 'Readiness pledges', 'Notes',
-  'Payment (rider says)', 'UPI reference',
+  'Payment (rider says)', 'UPI reference', 'Heard from', 'Referrer ID (5% after ride)',
 ]
 const COL = { status: 3, id: 2 }
 
@@ -94,6 +94,8 @@ function doPost(e) {
       '',
       safe(d.payment || 'Not given'),
       safe(d.utr),
+      safe(d.refSource),
+      safe(d.refId),
     ])
     return json({ ok: true, status, ...slots })
   } catch (err) {

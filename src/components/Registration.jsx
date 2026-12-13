@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { AlertTriangle, ArrowRight, Check, Loader2, Lock, Users } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Check, Gift, Loader2, Lock, Users } from 'lucide-react'
 import { submitApplication } from '../sheet'
-import { EXPERIENCE, FEE, HUBS, OWNERSHIP, PAYMENT_STATUS, rupee } from '../data'
+import { EXPERIENCE, FEE, HUBS, OWNERSHIP, PAYMENT_STATUS, REFERRAL, rupee } from '../data'
 import { QrCard } from './Payment'
 import PassModal from './PassModal'
 import { Topo } from './ui'
 
 const EMPTY = {
-  name: '', age: '', phone: '', instagram: '', hub: '', bike: '', cc: '', ownership: '', experience: '', payment: '', utr: '',
+  name: '', age: '', phone: '', instagram: '', hub: '', bike: '', cc: '', ownership: '', experience: '', payment: '', utr: '', refSource: '', refId: '',
   docs: false, gear: false, budget: false,
 }
 
@@ -22,7 +22,11 @@ const FIELD_NAMES = {
   name: 'full name', age: 'age', phone: 'phone number', instagram: 'Instagram handle', hub: 'joining point',
   bike: 'bike model', cc: 'engine cc', ownership: 'bike ownership', experience: 'riding experience',
   payment: 'payment status', utr: 'UPI reference',
+  refSource: 'where you heard about the ride', refId: 'referrer ID',
 }
+
+const refOf = (v) => REFERRAL.sources.find((s) => s.value === v)
+const REF_REWARD = Math.round((FEE.total * REFERRAL.percent) / 100)
 
 function makeId() {
   const a = new Uint32Array(1)
@@ -40,6 +44,13 @@ function validate(f) {
   if (digits.length < 10 || digits.length > 13) e.phone = 'Enter a valid phone number'
   if (f.instagram && !/^@?[A-Za-z0-9._]{1,30}$/.test(f.instagram.trim())) e.instagram = 'Letters, numbers, . and _ only'
   if (!f.hub) e.hub = 'Choose a joining point'
+  if (!f.refSource) e.refSource = 'Required'
+  else {
+    const id = f.refId.trim().replace(/^@/, '')
+    if (id.length < 2) e.refId = 'Required'
+    else if (refOf(f.refSource)?.at && !/^[A-Za-z0-9._-]{2,50}$/.test(id)) e.refId = 'Letters, numbers, . _ and - only'
+    else if (id.length > 120) e.refId = 'Too long'
+  }
   if (f.bike.trim().length < 2) e.bike = 'Enter your bike model'
   const cc = Number(f.cc)
   if (!f.cc) e.cc = 'Required'
@@ -65,7 +76,7 @@ function Label({ n, children, error, show }) {
 
 function Choice({ options, value, onChange, cols = 2 }) {
   return (
-    <div className={`grid gap-2 ${cols === 3 ? 'grid-cols-1 sm:grid-cols-3' : cols === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2'}`}>
+    <div className={`grid gap-2 ${cols === 4 ? 'grid-cols-2 sm:grid-cols-4' : cols === 3 ? 'grid-cols-1 sm:grid-cols-3' : cols === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2'}`}>
       {options.map((o) => {
         const v = typeof o === 'string' ? o : o.value
         const label = typeof o === 'string' ? o : o.label
@@ -148,6 +159,7 @@ export default function Registration({ slots, onSlots }) {
       applicationId: makeId(),
       instagram: f.instagram ? '@' + f.instagram.trim().replace(/^@/, '') : '',
       utr: f.payment === 'Yet to pay' ? '' : f.utr.trim(),
+      refId: refOf(f.refSource)?.at ? '@' + f.refId.trim().replace(/^@/, '') : f.refId.trim(),
       submittedAt: new Date().toISOString(),
     }
     const result = await submitApplication(data)
@@ -164,7 +176,7 @@ export default function Registration({ slots, onSlots }) {
   }
 
   const progress = [
-    !errors.name && !errors.age && !errors.phone && !errors.instagram,
+    !errors.name && !errors.age && !errors.phone && !errors.instagram && !errors.refSource && !errors.refId,
     !errors.hub && !errors.bike && !errors.cc && !errors.ownership && !errors.experience,
     !errors.payment && !errors.utr,
     confirmsOk,
@@ -231,9 +243,26 @@ export default function Registration({ slots, onSlots }) {
               </div>
             </div>
             <div className="mt-4" data-invalid={show('hub') && !!errors.hub}>
-              <Label n="3" error={errors.hub} show={show('hub')}>City / joining point</Label>
+              <Label n="3A" error={errors.hub} show={show('hub')}>City / joining point</Label>
               <Choice options={HUBS} value={f.hub} onChange={(v) => { set('hub')(v); blur('hub')() }} cols={2} />
             </div>
+            <div className="mt-4" data-invalid={show('refSource') && !!errors.refSource}>
+              <Label n="3B" error={errors.refSource} show={show('refSource')}>Where did you hear about this ride?</Label>
+              <Choice options={REFERRAL.sources} value={f.refSource} onChange={(v) => { setF((s) => ({ ...s, refSource: v, refId: '' })); blur('refSource')() }} cols={4} />
+            </div>
+            {f.refSource && (
+              <div className="fade-up mt-4" data-invalid={show('refId') && !!errors.refId}>
+                <Label n="3C" error={errors.refId} show={show('refId')}>{refOf(f.refSource).idLabel}</Label>
+                <div className="relative">
+                  {refOf(f.refSource).at && <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-steel">@</span>}
+                  <input className={`field ${refOf(f.refSource).at ? 'pl-8' : ''}`} value={refOf(f.refSource).at ? f.refId.replace(/^@/, '') : f.refId} onChange={set('refId')} onBlur={blur('refId')} placeholder={refOf(f.refSource).placeholder} autoCapitalize="none" autoCorrect="off" />
+                </div>
+                <p className="mt-2 flex items-start gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/[0.06] p-3 text-xs leading-relaxed text-emerald-300">
+                  <Gift size={15} className="mt-px shrink-0" />
+                  <span><strong className="font-semibold">Referral reward:</strong> the {f.refSource === 'Others' ? 'person' : 'ID'} you enter gets {REFERRAL.percent}% of the joining fee ({rupee(REF_REWARD)}) back after the ride is completed.</span>
+                </p>
+              </div>
+            )}
           </fieldset>
 
           <div className="my-8 h-px bg-white/[0.06]" />

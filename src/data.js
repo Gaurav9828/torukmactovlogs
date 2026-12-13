@@ -128,6 +128,17 @@ export const HUBS = [
   { value: 'Other', label: 'Other (tell us in the DM)', option: null },
 ]
 
+// Where the rider heard about the ride. The referrer gets 5% of the fee back after the ride.
+export const REFERRAL = {
+  percent: 5,
+  sources: [
+    { value: 'Instagram', label: 'Instagram', idLabel: 'Instagram ID that referred you', placeholder: 'username', at: true },
+    { value: 'Facebook', label: 'Facebook', idLabel: 'Facebook profile name or link', placeholder: 'Profile name or facebook.com/…', at: false },
+    { value: 'YouTube', label: 'YouTube', idLabel: 'YouTube channel ID / handle', placeholder: 'channelhandle', at: true },
+    { value: 'Others', label: 'Others', idLabel: 'Who referred you? Name & contact', placeholder: 'e.g. friend’s name and phone, WhatsApp group, poster', at: false },
+  ],
+}
+
 export const PAYMENT_STATUS = [
   { value: 'Paid advance', label: 'Paid advance · ₹1,750' },
   { value: 'Paid full', label: 'Paid full · ₹3,499' },

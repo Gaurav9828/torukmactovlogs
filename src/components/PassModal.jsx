@@ -16,6 +16,7 @@ function buildMessage(d) {
     `Phone: ${d.phone}`,
     d.instagram ? `Instagram: ${d.instagram}` : null,
     `Joining point: ${d.hub}`,
+    d.refSource ? `Heard from: ${d.refSource} · ${d.refId}` : null,
     `Ride: Delhi flag-off Thu 24 Dec 2026 (Gorakhpur joins 25 Dec), Taksindu 29 Dec`,
     `Bike: ${d.bike} · ${d.cc}cc`,
     `Ownership: ${d.ownership}`,
@@ -126,6 +127,12 @@ export default function PassModal({ data, onClose }) {
               <dt className="tag text-[0.58rem] text-steel">Experience</dt>
               <dd className="mt-1 text-snow">{data.experience}</dd>
             </div>
+            {data.refSource && (
+              <div className="col-span-2">
+                <dt className="tag text-[0.58rem] text-steel">Referred via {data.refSource}</dt>
+                <dd className="mt-1 break-all text-snow">{data.refId}</dd>
+              </div>
+            )}
             <div>
               <dt className="tag text-[0.58rem] text-steel">Payment</dt>
               <dd className={`mt-1 font-display text-base uppercase tracking-wide ${data.payment === 'Yet to pay' ? 'text-amber-300' : 'text-emerald-400'}`}>{data.payment}</dd>
