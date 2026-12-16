@@ -3,7 +3,7 @@ import { ITINERARY, RIDE } from '../data'
 
 const name = { delhi: 'New Delhi', gorakhpur: 'Gorakhpur', raxaul: 'Raxaul', sindhuli: 'Sindhuli', jiri: 'Jiri', salleri: 'Salleri', taksindu: 'Taksindu' }
 
-/* Date-wise plan: both groups ride the same calendar from 25 Dec. */
+/* Date-wise plan: both groups ride the same calendar from 16 Jan 2027. */
 export default function RideCalendar() {
   const a = ITINERARY.A.days
   const b = Object.fromEntries(ITINERARY.B.days.map((d) => [d.date, d]))
@@ -17,6 +17,9 @@ export default function RideCalendar() {
           </h3>
           <p className="mt-2 max-w-xl text-sm text-steel">
             Delhi riders start on {RIDE.startShort}. Gorakhpur / UP / Bihar riders join the group at Gorakhpur on {RIDE.joinShort}. From there everyone rides together and reaches Taksindu on {RIDE.endShort}.
+          </p>
+          <p className="mt-3 inline-flex items-center gap-2 rounded-lg border border-amber-400/40 bg-amber-400/10 px-3 py-1.5 text-sm text-amber-200">
+            <CalendarDays size={14} /> Registration closes <strong className="font-semibold text-snow">{RIDE.regCloseLabel}</strong>
           </p>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm">

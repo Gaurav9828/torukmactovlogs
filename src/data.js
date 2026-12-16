@@ -70,35 +70,40 @@ export const WAYPOINTS = [
   },
 ]
 
-// Ride dates. Delhi riders start 24 Dec; Gorakhpur riders join 25 Dec and ride with the group.
+// Ride dates. Delhi riders start 15 Jan 2027; Gorakhpur riders join 16 Jan and ride with the group.
+// Registration closes at the end of 10 Jan 2027 (IST); after that the form stops taking applications.
 export const RIDE = {
-  start: '2026-12-24',
-  startLabel: 'Thu, 24 Dec 2026',
-  startShort: '24 Dec',
-  joinShort: '25 Dec',
-  endShort: '29 Dec',
+  start: '2027-01-15',
+  startLabel: 'Fri, 15 Jan 2027',
+  startShort: '15 Jan',
+  joinShort: '16 Jan',
+  endShort: '20 Jan',
+  regClose: '2027-01-10T23:59:59+05:30',
+  regCloseLabel: 'Sun, 10 Jan 2027',
+  regCloseShort: '10 Jan 2027',
 }
+export const registrationOpen = () => Date.now() <= new Date(RIDE.regClose).getTime()
 
 export const ITINERARY = {
   A: {
-    label: 'Option A', title: '6-Day Delhi Start', short: 'Ex-Delhi · 6 Days · 24–29 Dec', starts: '24 Dec 2026',
+    label: 'Option A', title: '6-Day Delhi Start', short: 'Ex-Delhi · 6 Days · 15–20 Jan', starts: '15 Jan 2027',
     days: [
-      { day: 1, date: '2026-12-24', dateLabel: '24 Dec', weekday: 'Thu', from: 'delhi', to: 'gorakhpur', title: 'Flag-off & the long haul east', km: '~780 km' },
-      { day: 2, date: '2026-12-25', dateLabel: '25 Dec', weekday: 'Fri', from: 'gorakhpur', to: 'raxaul', title: 'Meetup hub → Raxaul border', km: '~250 km' },
-      { day: 3, date: '2026-12-26', dateLabel: '26 Dec', weekday: 'Sat', from: 'raxaul', to: 'sindhuli', title: 'Bhansar entry → Sindhuli ridge', km: '~190 km' },
-      { day: 4, date: '2026-12-27', dateLabel: '27 Dec', weekday: 'Sun', from: 'sindhuli', to: 'jiri', title: 'Khurkot hills → Jiri roadhead', km: '~150 km' },
-      { day: 5, date: '2026-12-28', dateLabel: '28 Dec', weekday: 'Mon', from: 'jiri', to: 'salleri', title: 'The unmapped shortcut to Salleri', km: 'Trail day' },
-      { day: 6, date: '2026-12-29', dateLabel: '29 Dec', weekday: 'Tue', from: 'salleri', to: 'taksindu', title: 'Summit push to Taksindu & campfire finale', km: 'Climb day' },
+      { day: 1, date: '2027-01-15', dateLabel: '15 Jan', weekday: 'Fri', from: 'delhi', to: 'gorakhpur', title: 'Flag-off & the long haul east', km: '~780 km' },
+      { day: 2, date: '2027-01-16', dateLabel: '16 Jan', weekday: 'Sat', from: 'gorakhpur', to: 'raxaul', title: 'Meetup hub → Raxaul border', km: '~250 km' },
+      { day: 3, date: '2027-01-17', dateLabel: '17 Jan', weekday: 'Sun', from: 'raxaul', to: 'sindhuli', title: 'Bhansar entry → Sindhuli ridge', km: '~190 km' },
+      { day: 4, date: '2027-01-18', dateLabel: '18 Jan', weekday: 'Mon', from: 'sindhuli', to: 'jiri', title: 'Khurkot hills → Jiri roadhead', km: '~150 km' },
+      { day: 5, date: '2027-01-19', dateLabel: '19 Jan', weekday: 'Tue', from: 'jiri', to: 'salleri', title: 'The unmapped shortcut to Salleri', km: 'Trail day' },
+      { day: 6, date: '2027-01-20', dateLabel: '20 Jan', weekday: 'Wed', from: 'salleri', to: 'taksindu', title: 'Summit push to Taksindu & campfire finale', km: 'Climb day' },
     ],
   },
   B: {
-    label: 'Option B', title: '5-Day Gorakhpur Start', short: 'Ex-Gorakhpur · 5 Days · 25–29 Dec', starts: '25 Dec 2026',
+    label: 'Option B', title: '5-Day Gorakhpur Start', short: 'Ex-Gorakhpur · 5 Days · 16–20 Jan', starts: '16 Jan 2027',
     days: [
-      { day: 1, date: '2026-12-25', dateLabel: '25 Dec', weekday: 'Fri', from: 'gorakhpur', to: 'raxaul', title: 'Meetup hub → Raxaul border', km: '~250 km' },
-      { day: 2, date: '2026-12-26', dateLabel: '26 Dec', weekday: 'Sat', from: 'raxaul', to: 'sindhuli', title: 'Bhansar entry → Sindhuli ridge', km: '~190 km' },
-      { day: 3, date: '2026-12-27', dateLabel: '27 Dec', weekday: 'Sun', from: 'sindhuli', to: 'jiri', title: 'Khurkot hills → Jiri roadhead', km: '~150 km' },
-      { day: 4, date: '2026-12-28', dateLabel: '28 Dec', weekday: 'Mon', from: 'jiri', to: 'salleri', title: 'The unmapped shortcut to Salleri', km: 'Trail day' },
-      { day: 5, date: '2026-12-29', dateLabel: '29 Dec', weekday: 'Tue', from: 'salleri', to: 'taksindu', title: 'Summit push to Taksindu & campfire finale', km: 'Climb day' },
+      { day: 1, date: '2027-01-16', dateLabel: '16 Jan', weekday: 'Sat', from: 'gorakhpur', to: 'raxaul', title: 'Meetup hub → Raxaul border', km: '~250 km' },
+      { day: 2, date: '2027-01-17', dateLabel: '17 Jan', weekday: 'Sun', from: 'raxaul', to: 'sindhuli', title: 'Bhansar entry → Sindhuli ridge', km: '~190 km' },
+      { day: 3, date: '2027-01-18', dateLabel: '18 Jan', weekday: 'Mon', from: 'sindhuli', to: 'jiri', title: 'Khurkot hills → Jiri roadhead', km: '~150 km' },
+      { day: 4, date: '2027-01-19', dateLabel: '19 Jan', weekday: 'Tue', from: 'jiri', to: 'salleri', title: 'The unmapped shortcut to Salleri', km: 'Trail day' },
+      { day: 5, date: '2027-01-20', dateLabel: '20 Jan', weekday: 'Wed', from: 'salleri', to: 'taksindu', title: 'Summit push to Taksindu & campfire finale', km: 'Climb day' },
     ],
   },
 }
@@ -123,8 +128,8 @@ export const GEAR = [
 ]
 
 export const HUBS = [
-  { value: 'New Delhi - 6 Days', label: 'New Delhi · starts 24 Dec · 6 days', option: 'A' },
-  { value: 'Gorakhpur / UP / Bihar - 5 Days', label: 'Gorakhpur / UP / Bihar · starts 25 Dec · 5 days', option: 'B' },
+  { value: 'New Delhi - 6 Days', label: 'New Delhi · starts 15 Jan · 6 days', option: 'A' },
+  { value: 'Gorakhpur / UP / Bihar - 5 Days', label: 'Gorakhpur / UP / Bihar · starts 16 Jan · 5 days', option: 'B' },
   { value: 'Other', label: 'Other (tell us in the DM)', option: null },
 ]
 

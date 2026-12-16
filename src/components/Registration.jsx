@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { AlertTriangle, ArrowRight, Check, Gift, Loader2, Lock, Users } from 'lucide-react'
+import { AlertTriangle, ArrowRight, CalendarDays, Check, Gift, Loader2, Lock, Users } from 'lucide-react'
 import { submitApplication } from '../sheet'
-import { EXPERIENCE, FEE, HUBS, OWNERSHIP, PAYMENT_STATUS, REFERRAL, rupee } from '../data'
+import { EXPERIENCE, FEE, HUBS, OWNERSHIP, PAYMENT_STATUS, REFERRAL, RIDE, registrationOpen, rupee } from '../data'
 import { QrCard } from './Payment'
 import PassModal from './PassModal'
 import { Topo } from './ui'
@@ -148,6 +148,7 @@ export default function Registration({ slots, onSlots }) {
 
   const submit = async (e) => {
     e.preventDefault()
+    if (!registrationOpen()) return
     setTried(true)
     if (!canSubmit) {
       document.querySelector('[data-invalid="true"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -196,6 +197,17 @@ export default function Registration({ slots, onSlots }) {
             <span className="text-snow">@torukmactovlogs</span> on Instagram or by email. Your seat is locked once the {rupee(FEE.advance)} advance is verified.
           </p>
 
+          <div className="mt-6 grid gap-2 sm:grid-cols-2">
+            <div className="rounded-xl border border-amber-400/50 bg-amber-400/10 p-4">
+              <div className="tag flex items-center gap-1.5 text-[0.6rem] text-amber-300"><CalendarDays size={13} /> Last date to register</div>
+              <div className="mt-1 font-display text-xl font-semibold uppercase text-snow">{RIDE.regCloseLabel}</div>
+            </div>
+            <div className="rounded-xl border border-ember/50 bg-ember/10 p-4">
+              <div className="tag flex items-center gap-1.5 text-[0.6rem] text-ember"><CalendarDays size={13} /> Ride starts</div>
+              <div className="mt-1 font-display text-xl font-semibold uppercase text-snow">{RIDE.startLabel}</div>
+            </div>
+          </div>
+
           <ol className="mt-8 space-y-3">
             {['Rider details', 'Machine & experience', 'Payment', 'Readiness pledge'].map((s, i) => (
               <li key={s} className="flex items-center gap-3">
@@ -215,6 +227,13 @@ export default function Registration({ slots, onSlots }) {
           </div>
         </div>
 
+        {!registrationOpen() ? (
+          <div className="glass flex flex-col items-start gap-4 self-start rounded-3xl p-6 sm:p-8">
+            <div className="tag flex items-center gap-2 text-amber-300"><CalendarDays size={15} /> Registration closed</div>
+            <h3 className="font-display text-3xl font-semibold uppercase text-snow">Applications closed on {RIDE.regCloseLabel}</h3>
+            <p className="text-steel">The ride flags off on {RIDE.startLabel}. Follow <span className="text-snow">@torukmactovlogs</span> on Instagram to hear about the next expedition.</p>
+          </div>
+        ) : (
         <form onSubmit={submit} noValidate className="glass rounded-3xl p-5 sm:p-8">
           {/* 01 Rider */}
           <fieldset>
@@ -353,6 +372,7 @@ export default function Registration({ slots, onSlots }) {
           <button type="submit" disabled={!canSubmit || sending} className="btn-ember mt-8 flex w-full items-center justify-center gap-2 rounded-xl py-4 text-lg">
             {sending ? <><Loader2 size={20} className="animate-spin" /> Generating pass…</> : <>Submit application & get my pass <ArrowRight size={20} /></>}
           </button>
+          <p className="mt-3 text-center text-xs text-amber-200">Registration closes {RIDE.regCloseLabel}. The ride starts {RIDE.startLabel}.</p>
           {!canSubmit && (
             <p className="mt-3 text-center text-xs text-steel">
               {ccLow
@@ -363,6 +383,7 @@ export default function Registration({ slots, onSlots }) {
             </p>
           )}
         </form>
+        )}
       </div>
 
       {pass && createPortal(<PassModal data={pass} onClose={reset} />, document.body)}

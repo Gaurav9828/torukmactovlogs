@@ -1,10 +1,10 @@
 import { ArrowRight, Bike, CalendarDays, Play, Ticket, Trophy } from 'lucide-react'
 import { IMAGES, SOCIAL } from '../config'
 import { SmartImg, Topo } from './ui'
-import { FEE, rupee } from '../data'
+import { FEE, RIDE, registrationOpen, rupee } from '../data'
 
 const TELEMETRY = [
-  { icon: CalendarDays, k: 'Flag-off', v: '24 Dec 2026', sub: 'New Delhi · Gorakhpur joins 25 Dec' },
+  { icon: CalendarDays, k: 'Ride starts', v: '15 Jan 2027', sub: `New Delhi · Gorakhpur joins ${RIDE.joinShort} · Register by ${RIDE.regCloseShort}` },
   { icon: Bike, k: 'Bike Eligibility', v: '125cc+', sub: 'Serviced motorcycles only' },
   { icon: Ticket, k: 'Joining Fee', v: rupee(FEE.total), strike: FEE.original && rupee(FEE.original), sub: FEE.original ? 'Launch offer · first group ride' : '50% advance locks your slot' },
   { icon: Trophy, k: 'Grand Prize', v: 'Action Cam', sub: 'or riding gear · contest' },
@@ -43,8 +43,19 @@ export default function Hero({ onClaim, onRoute, slots }) {
           Leave Google Maps behind. Cross hanging suspension bridges, conquer remote Nepali trekking trails, and witness Mount Everest from your saddle.
         </p>
 
+        <div className="fade-up mt-7 grid w-fit gap-2 [animation-delay:180ms] sm:grid-cols-2">
+          <div className="rounded-xl border border-amber-400/50 bg-amber-400/10 px-4 py-3 backdrop-blur">
+            <div className="tag text-[0.6rem] text-amber-300">{registrationOpen() ? 'Last date to register' : 'Registration closed'}</div>
+            <div className="mt-0.5 font-display text-xl font-semibold uppercase text-snow sm:text-2xl">{RIDE.regCloseLabel}</div>
+          </div>
+          <div className="rounded-xl border border-ember/50 bg-ember/10 px-4 py-3 backdrop-blur">
+            <div className="tag text-[0.6rem] text-ember">Ride starts</div>
+            <div className="mt-0.5 font-display text-xl font-semibold uppercase text-snow sm:text-2xl">{RIDE.startLabel}</div>
+          </div>
+        </div>
+
         {FEE.original && (
-          <div className="fade-up mt-7 inline-flex w-fit flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-glacier/30 bg-glacier/10 px-4 py-2.5 [animation-delay:200ms]">
+          <div className="fade-up mt-4 inline-flex w-fit flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-glacier/30 bg-glacier/10 px-4 py-2.5 [animation-delay:200ms]">
             <span className="tag text-[0.62rem] text-glacier">{FEE.offer}</span>
             <span className="font-mono text-sm text-steel line-through decoration-ember/80">{rupee(FEE.original)}</span>
             <span className="font-display text-lg font-semibold text-snow">{rupee(FEE.total)}</span>

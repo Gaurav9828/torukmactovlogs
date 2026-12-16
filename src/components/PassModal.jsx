@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Check, Copy, Mountain, X } from 'lucide-react'
 import { SOCIAL } from '../config'
-import { FEE, HUBS, ITINERARY, rupee } from '../data'
+import { FEE, HUBS, ITINERARY, RIDE, rupee } from '../data'
 import { Mail } from 'lucide-react'
 import { InstagramIcon, Topo } from './ui'
 import { QrPicker } from './Payment'
@@ -17,7 +17,7 @@ function buildMessage(d) {
     d.instagram ? `Instagram: ${d.instagram}` : null,
     `Joining point: ${d.hub}`,
     d.refSource ? `Heard from: ${d.refSource} · ${d.refId}` : null,
-    `Ride: Delhi flag-off Thu 24 Dec 2026 (Gorakhpur joins 25 Dec), Taksindu 29 Dec`,
+    `Ride: Delhi flag-off ${RIDE.startLabel} (Gorakhpur joins ${RIDE.joinShort}), Taksindu ${RIDE.endShort}`,
     `Bike: ${d.bike} · ${d.cc}cc`,
     `Ownership: ${d.ownership}`,
     `Experience: ${d.experience}`,
@@ -116,7 +116,7 @@ export default function PassModal({ data, onClose }) {
             <div className="col-span-2">
               <dt className="tag text-[0.58rem] text-steel">Starting hub</dt>
               <dd className="mt-1 font-display text-lg uppercase tracking-wide text-snow">{data.hub}</dd>
-              {plan && <dd className="font-mono text-xs text-glacier">Starts {plan.starts} · {plan.days.length} days · Taksindu 29 Dec</dd>}
+              {plan && <dd className="font-mono text-xs text-glacier">Starts {plan.starts} · {plan.days.length} days · Taksindu {RIDE.endShort}</dd>}
             </div>
             <div>
               <dt className="tag text-[0.58rem] text-steel">Machine</dt>
